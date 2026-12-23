@@ -32,6 +32,7 @@ import type { Crumb } from "@/lib/seo";
 
 /** A destination wedding is, by definition, not tied to a Lahore neighbourhood. */
 export const areaServices: Service[] = services.filter((s) => s.slug !== "destination-weddings");
+const serviceOrdinal = new Map(areaServices.map((s, i) => [s.slug, i]));
 
 const cityTail = (a: LahoreArea) => (a.slug.endsWith("lahore") ? a.slug : `${a.slug}-lahore`);
 export const comboSlug = (s: Service, a: LahoreArea) => `${s.slug}-${cityTail(a)}`;
@@ -96,6 +97,13 @@ const pick = <T>(key: string, list: T[]): T => list[hash(key) % list.length];
 const areaOrdinal = new Map(lahoreAreas.map((a, i) => [a.slug, i]));
 const rotate = <T>(salt: string, a: LahoreArea, list: T[]): T =>
   list[(hash(salt) + (areaOrdinal.get(a.slug) ?? 0)) % list.length];
+/* Service × area pages pick each slot from a hash of the area plus the
+ * service's position: the same service differs from area to area, and two
+ * services in one area never land on the same variant.
+ * (Rotating every slot by the same ordinal made some pairs of areas match in
+ * every slot at once, which is what made same-service pages near-duplicates.) */
+const slot = <T>(s: Service, a: LahoreArea, salt: string, list: T[]): T =>
+  list[(hash(`${a.slug}#${salt}`) + (serviceOrdinal.get(s.slug) ?? 0)) % list.length];
 
 type Group = "wedding" | "celebration" | "catering" | "design" | "venue";
 const GROUP: Record<string, Group> = {
@@ -152,6 +160,33 @@ const fitDescription = (options: string[]) =>
 const fitTitle = (t: string) => (`${t} | ${site.short}`.length <= 65 ? `${t} | ${site.short}` : t);
 
 /** Where the area sits relative to us, and who its neighbours are. */
+function km(a: LahoreArea, b: LahoreArea) {
+  const dLat = (a.lat - b.lat) * 111;
+  const dLng = (a.lng - b.lng) * 111 * Math.cos(((a.lat + b.lat) / 2) * (Math.PI / 180));
+  const d = Math.hypot(dLat, dLng);
+  return d < 1 ? "under a kilometre" : `about ${Math.round(d)} km`;
+}
+
+/** Rough distances to the nearest areas: facts that differ for every area. */
+const NEAR_LINES = [
+  "From the middle of {area}, {n0} is {d0} away, {n1} {d1} and {n2} {d2}.",
+  "{area}'s nearest neighbours are {n0} ({d0}), {n1} ({d1}) and {n2} ({d2}), measured centre to centre.",
+  "Roughly speaking, {n0} lies {d0} from {area}, {n1} {d1} and {n2} {d2}.",
+];
+const GUEST_LINES = [
+  "Guests for {anEvent} here often drive in from those areas, so we plan parking and arrival times for them as well.",
+  "Families in {area} usually have relatives in those areas too, and the same team can cover the other functions of the week there.",
+  "If part of the week is held in one of those areas instead, the same planners and crew move with you.",
+  "Our crews work in those areas regularly, so the routes into {area} are familiar before the survey.",
+];
+function nearLine(a: LahoreArea, s: Service) {
+  const near = nearbyAreas(a, 3);
+  const t = slot(s, a, "n", NEAR_LINES)
+    .replace(/\{n(\d)\}/g, (_, i) => near[+i]?.name ?? "")
+    .replace(/\{d(\d)\}/g, (_, i) => (near[+i] ? km(a, near[+i]) : ""));
+  return fill(`${t} ${slot(s, a, "g", GUEST_LINES)}`, s, a);
+}
+
 function neighbourhoodLine(a: LahoreArea, s?: Service) {
   const near = nearbyAreas(a, 3).map((n) => n.name);
   const where = `${a.name} sits ${zoneIn(a)}`;
@@ -201,22 +236,27 @@ const LOGISTICS: Record<LahoreArea["kind"], string[]> = {
   society: [
     "For your {event} in {area}, gate passes and the society's event timings are cleared with security before the first truck arrives.",
     "Ahead of {anEvent} in {area}, we agree vehicle entry, generator placement and the noise cut-off with the society office.",
+    "Societies like {area} set their own rules for marquees and late music, so we confirm them in writing before the {event} is booked.",
   ],
   town: [
     "If your {event} in {area} is in a hall, we read the contract first, because decor and outside-catering clauses decide what is possible.",
     "For {anEvent} in {area}, parking, generator capacity and the walk from kitchen to the furthest table are checked on a survey, not taken from a brochure.",
+    "Halls in {area} are often booked back to back, so the build for your {event} is timed to the minute the previous function clears.",
   ],
   phase: [
     "For your {event} in {area}, DHA entry and event rules are handled in advance, so vendor vehicles are not held at the gate.",
     "A house-lawn {event} in {area} is planned around the neighbours, entry passes and the phase's sound limits.",
+    "Lawns in {area} vary a great deal in size, so the layout for your {event} is drawn from measurements taken on the visit.",
   ],
   locality: [
     "Streets around {area} are narrow, so for your {event} deliveries come in smaller vehicles, in planned windows, with the cooking area agreed before the day.",
     "For {anEvent} in {area} we plan the route for every vehicle and keep the build compact enough for the lane outside.",
+    "Older streets in {area} leave little room to park, so guest drop-off for your {event} is planned as carefully as the stage.",
   ],
   corridor: [
     "For {anEvent} along {area}, farmhouse access, approach lighting and generator back-up are planned in, because the road itself gives you none of them.",
     "On {area}, the arrival for your {event} matters most: parking, a lit approach and a clear drop-off at the gate.",
+    "Venues along {area} sit some way off the main carriageway, so signage, a marshal at the turn and timed arrivals are part of the {event} plan.",
   ],
 };
 
@@ -224,6 +264,8 @@ const TRAVEL = [
   "Our planners and crews come to {area} for the site survey, the build and the {event} itself, so one team runs it from first visit to clear-down.",
   "For {anEvent} in {area} we travel to you: the survey, the menu brief and the event day are all handled at your home or venue.",
   "We work across the whole of Lahore, and {area} is covered by the same planners and kitchen brigade as every other part of the city.",
+  "There is no separate {area} team: the planner you meet first is the one who runs your {event} on the day.",
+  "A planner comes to {area} for the first meeting, measures the venue, and stays with your {event} until clear-down.",
 ];
 
 function distanceLine(a: LahoreArea, s: Service) {
@@ -237,54 +279,74 @@ const LEDES: Record<Group, string[]> = {
     "{Service} for families in {area}, planned by one team from the first visit to the last guest leaving.",
     "Your {event} in {area}, designed, catered and run by the same people from start to finish.",
     "{Service} in {area} with decor, catering and the run of the day held by one accountable team.",
+    "One planner for your {event} in {area}: decor, food and timings, agreed in writing before the day.",
   ],
   celebration: [
     "{Service} in {area}, planned with the same care we give a wedding for eight hundred.",
     "From the first idea to the last plate, your {event} in {area} handled by one team.",
+    "{Service} in {area} with a written plan, a fixed menu and a crew that arrives before you do.",
+    "Your {event} in {area}, sized to your guest list and run by one planner from start to finish.",
   ],
   catering: [
     "{Service} in {area}: menus planned with you, cooked by our own kitchen and served on time.",
     "Hot food, on time, at your {event} in {area}. {Service} from our own kitchen.",
+    "Our kitchen, our brigade, your {event} in {area}: menus tasted and agreed before the day.",
+    "{Service} in {area}, with food cooked by our own team and served when you say.",
   ],
   design: [
     "{Service} in {area}, drawn, built in our workshop and installed on the day.",
     "The part of your {event} in {area} that every photograph is taken in front of.",
+    "{Service} in {area}, measured on site and built to the venue rather than to a catalogue.",
+    "Stage, flowers and light for your {event} in {area}, designed as one piece.",
   ],
   venue: [
     "{Service} for {area}: the venue chosen, built and run so the family can be guests.",
     "Someone has to stand at the gate from six in the morning. For events in {area}, that is us.",
+    "{Service} in {area}, from the first survey to the last chair packed away.",
+    "The venue side of your {event} in {area}: access, power, seating and clear-down, handled.",
   ],
 };
 
 const AREA_PARAS: string[] = [
-  "{area} is a {kind} {zoneIn}, and most {event}s here are held at {venues}. Our crews know the roads around {landmarks}, and we plan your {event} around the area rather than around a template.",
-  "Families in {area} usually host {anEvent} at {venues}. Whichever it is, we survey it first, so the plan for your {event} fits the real space near {landmarks} and not a picture of it.",
-  "In {area}, a {kind} {zoneIn}, {anEvent} tends to happen at {venues}. Our planners visit before quoting, and the proposal for your {event} is written for that venue.",
+  "{area} is a {kind} {zoneIn}. Our crews know the roads around {landmarks}, and we plan your {event} around the area rather than around a template.",
+  "We survey every venue in {area} before quoting, so the plan for your {event} fits the real space near {landmarks} and not a picture of it.",
+  "Our planners visit {area} before writing a proposal, and the plan for your {event} is drawn for that venue and its approach from {landmarks}.",
+  "Every {event} we plan in {area} starts with a walk-through: where guests arrive, where the stage sits and where the kitchen can work. Around {landmarks} we already know the approach roads.",
+  "{area}, a {kind} {zoneIn}, has its own rhythm for events, and the timings, access and parking for your {event} are planned around it, starting from the roads near {landmarks}.",
 ];
 
 const SERVICE_PARAS: Record<Group, string[]> = {
   wedding: [
-    "{lede} For a {event} in {area} that means {inclusions}, all under one plan and one point of contact.",
-    "{lede} In {area} we bring {inclusions}, so the family is not managing five vendors on the day.",
+    "For a {event} in {area}, decor, catering and the running order sit under one plan and one point of contact, so the family is not managing five vendors on the day.",
+    "Your {event} in {area} gets one planner who holds the guest flow, the stage, the food and the timings together from the first meeting to the last car leaving.",
+    "We bring the whole {event} to {area}: the design, the kitchen, the service staff and the people who keep time, all answering to one planner.",
+    "A {event} in {area} is planned as one day, not as a list of vendors: decor, food and timings are briefed together and checked together.",
   ],
   celebration: [
-    "{lede} For {area} we look after {inclusions}, scaled to the guest list rather than to a package.",
-    "{lede} A {event} in {area} gets {inclusions}, with one person answerable for all of it.",
+    "For {anEvent} in {area}, we scale the plan to the guest list rather than to a fixed package, and one person is answerable for all of it.",
+    "We plan {anEvent} in {area} from the guest list outwards: seating, food, decor and timings, with one person to call.",
+    "In {area}, {anEvent} gets the same planning as a wedding: a written run-sheet, an agreed menu and a crew that sets up before guests arrive.",
+    "Whether it is forty guests or four hundred, {anEvent} in {area} is costed line by line and run by one planner on the day.",
   ],
   catering: [
-    "{lede} In {area} that covers {inclusions}, with our own kitchen team and service brigade.",
-    "{lede} For events in {area} we handle {inclusions}, planned around the venue's kitchen, power and space.",
+    "Food for your {event} in {area} is cooked by our own kitchen team and served by our own brigade, planned around the venue's power and space.",
+    "For {anEvent} in {area}, the menu is agreed with you, the kitchen set-up is checked on the survey, and service starts at the time you set.",
+    "Our kitchen brigade travels to {area} with its own equipment, so hot food for your {event} does not depend on the venue's kitchen.",
+    "We plan catering in {area} around the guest count and the space: where the live counters go, how food reaches the furthest table, and when service starts.",
   ],
   design: [
-    "{lede} For {area} that means {inclusions}, built in our own workshop and installed on the day.",
-    "{lede} In {area} we take care of {inclusions}, so the stage, florals and light read as one design.",
+    "For {anEvent} in {area}, the stage, florals and lighting are drawn as one design, built in our workshop and installed on the day.",
+    "The backdrop for your {event} in {area} is sized to the venue measured on the survey, so it photographs well from every side.",
+    "In {area} we design the stage around the room or lawn you have: its height, its light after sunset, and where the photographer will stand.",
+    "Florals, fabric and light for your {event} in {area} are planned together, so the setting reads as one piece rather than a collection of rentals.",
   ],
   venue: [
-    "{lede} For families in {area} we handle {inclusions}, from the first survey to the clear-down.",
-    "{lede} Around {area} that means {inclusions}, planned from our own experience of running a farmhouse.",
+    "For {anEvent} in {area}, we handle the venue from the first survey to the clear-down, so the family can be guests.",
+    "Someone has to stand at the gate from early morning. For {anEvent} in {area}, that is our team: access, power, seating and clear-down.",
+    "We match {anEvent} in {area} to a venue that suits the guest count, then run the set-up, the day and the clear-down.",
+    "Before anything is booked for {area}, we check the venue's power, parking and kitchen space, so your {event} does not discover problems on the day.",
   ],
 };
-
 
 function fill(t: string, s: Service, a: LahoreArea) {
   const inc = s.inclusions
@@ -297,7 +359,10 @@ function fill(t: string, s: Service, a: LahoreArea) {
     .replace(/\{anEvent\}/g, aEvent(s))
     .replace(/\{event\}/g, eventOf(s))
     .replace(/\{area\}/g, a.name)
-    .replace(/\{kind\}/g, KIND_LABEL[a.kind].toLowerCase())
+    .replace(
+      /\{kind\}/g,
+      KIND_LABEL[a.kind].replace(/^(?!DHA)\S+/, (w) => w.toLowerCase()),
+    )
     .replace(/\{zoneIn\}/g, zoneIn(a))
     .replace(/\{zone\}/g, ZONE_LABEL[a.zone])
     .replace(/\{venues\}/g, VENUES[a.kind])
@@ -362,18 +427,22 @@ export function comboContent({ service: s, area: a }: Combo): ComboContent {
   const g = groupOf(s);
   const where = areaDisplay(a);
 
+  const pick = <T>(salt: string, list: T[]) => slot(s, a, salt, list);
   const paragraphs = [
-    fill(rotate(s.slug + "a", a, AREA_PARAS), s, a),
-    neighbourhoodLine(a, s),
-    fill(rotate(s.slug + "s", a, SERVICE_PARAS[g]), s, a),
-    `${distanceLine(a, s)} ${fill(rotate(s.slug + "l", a, LOGISTICS[a.kind]), s, a)}`,
+    fill(pick("a", AREA_PARAS), s, a),
+    nearLine(a, s),
+    fill(pick("s", SERVICE_PARAS[g]), s, a),
+    `${fill(pick("t", TRAVEL), s, a)} ${fill(pick("l", LOGISTICS[a.kind]), s, a)}`,
   ];
 
-  const inc = s.inclusions.slice(1).map((i) => i.title.toLowerCase());
   const answers: { q: string; a: string }[] = [
     {
       q: `Do you offer ${lower(s)} in ${where}?`,
-      a: `Yes. ${site.name} provides ${lower(s)} in ${a.name}, covering ${listNames(inc)}. The team travels to ${a.name} for the survey and the event day.`,
+      a: pick("q1", [
+        `Yes. ${site.name} provides ${lower(s)} in ${a.name}. The team travels to ${a.name} for the survey and the event day.`,
+        `Yes. ${a.name} is part of our regular coverage: a planner visits for the survey, and the same team runs the ${eventOf(s)} on the day.`,
+        `Yes, we plan ${lower(s)} in ${a.name}, with the full list of what is included shown above.`,
+      ]),
     },
     {
       q: `${cap(searchTerms(s)[0])} in ${a.name}: is that you?`,
@@ -381,19 +450,28 @@ export function comboContent({ service: s, area: a }: Combo): ComboContent {
     },
     {
       q: `Where can ${aEvent(s)} in ${a.name} be held?`,
-      a: `${cap(eventOf(s))}s in ${a.name} are usually held at ${VENUES[a.kind]}${
-        s.slug === "indoor-catering"
-          ? ", and we plan the service around the room you have"
-          : ", or at a farmhouse or hall of your choosing"
-      }.`,
+      a: pick("q3", [
+        `${cap(eventOf(s))}s in ${a.name} are usually held at ${VENUES[a.kind]}${
+          s.slug === "indoor-catering"
+            ? ", and we plan the service around the room you have"
+            : ", or at a farmhouse or hall of your choosing"
+        }.`,
+        `Most families in ${a.name} use ${VENUES[a.kind]}. We also plan ${eventOf(s)}s at farmhouses and halls elsewhere in Lahore.`,
+      ]),
     },
     {
       q: `How much does ${lower(s)} in ${a.name} cost?`,
-      a: `${COST[g].replace("{event}", eventOf(s))} Every ${eventOf(s)} quote for ${a.name} is written in full before you commit.`,
+      a: `${COST[g].replace("{event}", eventOf(s))} ${pick("q4", [
+        `Every ${eventOf(s)} quote for ${a.name} is written in full before you commit.`,
+        `After the visit in ${a.name} you get an itemised quote in writing, before any payment.`,
+      ])}`,
     },
     {
       q: `How do we book ${lower(s)} in ${a.name}?`,
-      a: `Call or WhatsApp ${site.phoneDisplay} with the date of your ${eventOf(s)}. A planner replies ${site.responseTime.toLowerCase()} and visits the venue in ${a.name}.`,
+      a: pick("q5", [
+        `Call or WhatsApp ${site.phoneDisplay} with the date of your ${eventOf(s)}. A planner replies ${site.responseTime.toLowerCase()} and visits the venue in ${a.name}.`,
+        `Send the date and a rough guest count on WhatsApp to ${site.phoneDisplay}. We reply ${site.responseTime.toLowerCase()}, then arrange a visit in ${a.name}.`,
+      ]),
     },
   ];
 
@@ -410,7 +488,7 @@ export function comboContent({ service: s, area: a }: Combo): ComboContent {
       `${s.name} in ${a.name}, Lahore by ${site.short}. Call ${site.phoneDisplay}.`,
     ]),
     kicker: `${KIND_LABEL[a.kind]} · ${ZONE_LABEL[a.zone]}`,
-    lede: fill(rotate(s.slug + "h", a, LEDES[g]), s, a),
+    lede: fill(pick("h", LEDES[g]), s, a),
     paragraphs,
     answers,
     ctaTitle: `Planning ${aEvent(s)} in ${a.name}?`,

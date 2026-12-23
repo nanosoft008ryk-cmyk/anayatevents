@@ -45,10 +45,7 @@ function isH3SwallowedErrorBody(body: string): boolean {
 }
 
 type HtmlRewriterLike = {
-  on(
-    selector: string,
-    handler: { element(el: { remove(): void }): void },
-  ): HtmlRewriterLike;
+  on(selector: string, handler: { element(el: { remove(): void }): void }): HtmlRewriterLike;
   transform(response: Response): Response;
 };
 
@@ -72,12 +69,28 @@ function dropModulePreloads(response: Response): Response {
     .transform(response);
 }
 
+// Pages are the same for every visitor, so the CDN may keep a rendered page
+// for an hour and serve it stale while it re-renders in the background. That
+// takes the ~0.9 s server render off almost every visit. Browsers still
+// revalidate (max-age=0), and a new deployment purges the CDN cache.
+function cacheHtmlAtEdge(request: Request, response: Response): Response {
+  if (request.method !== "GET" || response.status !== 200) return response;
+  if (!(response.headers.get("content-type") ?? "").includes("text/html")) return response;
+  if (response.headers.has("vercel-cdn-cache-control")) return response;
+  const out = new Response(response.body, response);
+  out.headers.set("Vercel-CDN-Cache-Control", "max-age=3600, stale-while-revalidate=86400");
+  return out;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return dropModulePreloads(await normalizeCatastrophicSsrResponse(response));
+      return cacheHtmlAtEdge(
+        request,
+        dropModulePreloads(await normalizeCatastrophicSsrResponse(response)),
+      );
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
