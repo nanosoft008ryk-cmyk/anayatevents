@@ -60,7 +60,7 @@ const HUBS: { slug: string; name: string; path: string; summary: string }[] = [
     slug: "areas",
     name: "Service areas",
     path: "/areas",
-    summary: "Districts of Lahore and beyond reached from one base in Green Acres.",
+    summary: "Districts across Lahore served by one travelling team.",
   },
   {
     slug: "portfolio",

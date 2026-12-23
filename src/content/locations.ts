@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------------------
  * Service-area content.
  *
- * CONTENT RULE (non-negotiable): Anayat Events has ONE base — The Palms 7
- * Farmhouse, Green Acres Extension, Lahore. Every other area page
+ * CONTENT RULE (non-negotiable): Anayat Events has no branch offices. The
+ * team serves the whole of Lahore and travels to the venue. Every area page
  * describes work we travel to do. Nothing on these pages may imply a branch,
  * an office, a showroom or a second address in that locality. The permitted
  * register is "we serve clients here", "our team travels here", "we regularly
@@ -50,7 +50,7 @@ export interface LocationArea {
   articles: string[];
   faqs: { q: string; a: string }[];
   nearby: string[];
-  /** How the team reaches this area from the single Green Acres base. */
+  /** How the team reaches and works in this area. */
   travelNote: string;
 }
 
@@ -61,7 +61,7 @@ export const locations: LocationArea[] = [
     shortName: "Lahore",
     metaTitle: "Luxury Event Management in Lahore | Anayat Events",
     metaDescription:
-      "Weddings, corporate occasions and private celebrations across Lahore — planned, designed and catered by one in-house team.",
+      "Weddings, corporate events and parties across all of Lahore, by one team. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Luxury Event Management Serving Lahore",
     heroKicker: "Our home city",
     hero: "ae-22",
@@ -73,14 +73,14 @@ export const locations: LocationArea[] = [
       body: [
         "Lahore does not treat a wedding as an evening. It treats it as a season — a run of dinners, mehndis, nikahs and walimas that pull three generations of a family into the same rooms across a fortnight. Nothing else in the country compresses so much hosting into so little calendar.",
         "That rhythm shapes everything about how celebrations are produced here. Between November and February the city's florists, crews and good venues are spoken for months in advance, and the difference between a smooth wedding week and a frantic one is almost always decided in August, not in December.",
-        "Our own base sits at The Palms 7 Farmhouse in Green Acres, and from there our team travels across the whole city — Gulberg drawing rooms, DHA house lawns, Bahria halls, Bedian gardens. Same planners, same kitchen brigade, same standards, whichever postcode the invitation carries.",
+        "Our team travels across the whole city — Gulberg drawing rooms, DHA house lawns, Bahria halls, Bedian gardens. Same planners, same kitchen brigade, same standards, whichever postcode the invitation carries.",
       ],
     },
     experience: {
       heading: "What we have learned working across Lahore",
       body: [
         "We do not publish counts of weddings or claim to have worked at every venue in the city. What we can say honestly is that our team has planned and produced celebrations across most of Lahore's districts, and that the accumulated knowledge shows up in unglamorous places: which halls hide a decor-exclusivity clause, which lawns drain badly after rain, which approach roads seize up at seven in the evening.",
-        "That knowledge is the actual service. Design is what a client sees; logistics is what keeps the design intact from the moment the first truck leaves Green Acres to the moment the last chair is loaded back onto it.",
+        "That knowledge is the actual service. Design is what a client sees; logistics is what keeps the design intact from the moment the first truck leaves the workshop to the moment the last chair is loaded back onto it.",
       ],
       notes: [
         {
@@ -144,7 +144,7 @@ export const locations: LocationArea[] = [
       },
       {
         q: "Do you have offices in each of these areas?",
-        a: "No. We work from a single base at The Palms 7 Farmhouse in Green Acres, Lahore. Our planning and production teams travel out to every other area we serve.",
+        a: "No. We have no branch offices. Our planning and production teams travel to every area we serve.",
       },
       {
         q: "How far in advance should a Lahore wedding be booked?",
@@ -157,16 +157,16 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["dha-lahore", "bahria-town-lahore", "gulberg", "model-town"],
     travelNote:
-      "Everything we build leaves from one place: our production base at The Palms 7 Farmhouse in Green Acres. Fabrication, floral cold storage and the kitchen brigade all operate from that single address, and our crews travel out from there to every area of the city we serve.",
+      "Everything we build comes from one team: fabrication, floral work and the kitchen brigade work together, and our crews travel to every area of the city we serve.",
   },
 
   {
     slug: "dha-lahore",
     name: "DHA Lahore",
     shortName: "DHA Lahore",
-    metaTitle: "Luxury Wedding Planner Serving DHA Lahore | Anayat Events",
+    metaTitle: "Event Planner & Catering in DHA Lahore | Anayat Events",
     metaDescription:
-      "Celebrations across DHA Lahore — house lawns, club halls and residences from Phase 1 to Phase 8, run by discreet, compact crews.",
+      "Event planning, decor and catering in DHA Lahore: house lawns and halls. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Luxury Wedding Planner Serving DHA Lahore",
     heroKicker: "Phases 1 – 8",
     hero: "ae-19",
@@ -232,7 +232,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you have an office in DHA?",
-        a: "No — our single base is at Green Acres, Lahore. Our planning and production team travels into DHA for site visits, builds and event days.",
+        a: "No — we have no branch office in DHA. Our planning and production team travels into DHA for site visits, builds and event days.",
       },
       {
         q: "Can you set up a full function in a DHA house lawn?",
@@ -249,16 +249,16 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["cantt-askari", "bedian-road", "gulberg", "lahore"],
     travelNote:
-      "DHA is a straightforward run from our Green Acres base, and our crews make it regularly. Site visits, tastings and design meetings can happen at your home or at the farmhouse — whichever suits the family.",
+      "Our crews work in DHA regularly. Site visits and design meetings happen at your home or venue — whichever suits the family.",
   },
 
   {
     slug: "bahria-town-lahore",
     name: "Bahria Town Lahore",
     shortName: "Bahria Town",
-    metaTitle: "Luxury Event Management for Bahria Town Lahore | Anayat Events",
+    metaTitle: "Event Planner & Catering in Bahria Town Lahore | Anayat Events",
     metaDescription:
-      "Anayat Events serves clients across Bahria Town Lahore — grand halls, community lawns and villa celebrations, with full production, decor and in-house catering.",
+      "Event planning, decor and BBQ catering in Bahria Town Lahore. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Luxury Event Management for Bahria Town Lahore",
     heroKicker: "Grand halls & open lawns",
     hero: "ae-05",
@@ -277,7 +277,7 @@ export const locations: LocationArea[] = [
       heading: "Producing across the sectors",
       body: [
         "Our team regularly plans events throughout Bahria Town, and the practical benefit is that a full wedding week can be run without the crew ever leaving the neighbourhood — mehndi on a community lawn, nikah in a villa, walima in a grand hall, with the same production language across all three.",
-        "Because the drive from our Green Acres base is longer than a cross-town run, we stage production overnight for early builds. The setup window belongs to the build, not to the journey.",
+        "Because Bahria Town sits on the edge of the city, we stage production overnight for early builds. The setup window belongs to the build, not to the journey.",
       ],
       notes: [
         { title: "Rigging surveyed first", body: "Overhead installations are only promised after we have physically checked the hall's rigging points." },
@@ -324,7 +324,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Is there a Bahria Town branch of Anayat Events?",
-        a: "No. We operate from one base in Green Acres, Lahore, and our team travels out to Bahria Town for meetings, site surveys and event production.",
+        a: "No. We have no branch office in Bahria Town; our team travels out to Bahria Town for meetings, site surveys and event production.",
       },
       {
         q: "Do you charge extra for the distance?",
@@ -341,16 +341,16 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["raiwind-road", "wapda-town", "ferozepur-road", "dha-lahore"],
     travelNote:
-      "Bahria Town sits a comfortable drive from our Green Acres production base. For early morning builds our crews stage overnight nearby, so the setup window is spent working rather than travelling.",
+      "Bahria Town is a regular part of our travel across Lahore. For early morning builds our crews stage overnight nearby, so the setup window is spent working rather than travelling.",
   },
 
   {
     slug: "gulberg",
     name: "Gulberg",
     shortName: "Gulberg",
-    metaTitle: "Event Planning & Catering in Gulberg | Anayat Events",
+    metaTitle: "Event Planner & Catering in Gulberg Lahore | Anayat Events",
     metaDescription:
-      "Gulberg ballrooms, boutique halls and heritage residences, produced with pre-assembled sets and tightly scheduled load-ins.",
+      "Event planning, decor and catering in Gulberg: ballrooms, boutique halls and residences. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Premium Event Planning for Gulberg, Lahore",
     heroKicker: "Ballrooms & heritage houses",
     hero: "ae-07",
@@ -368,7 +368,7 @@ export const locations: LocationArea[] = [
     experience: {
       heading: "Working to the clock",
       body: [
-        "Our team plans Gulberg builds backwards from the venue's access constraints. Sets are fabricated and pre-assembled at our Green Acres workshop and arrive as finished modules, sized against the service lift before anything is cut.",
+        "Our team plans Gulberg builds backwards from the venue's access constraints. Sets are fabricated and pre-assembled at our workshop and arrive as finished modules, sized against the service lift before anything is cut.",
         "The same discipline applies at the other end of the night. When a venue has another function loading in the next morning, the strike is rehearsed as carefully as the build.",
       ],
       notes: [
@@ -416,7 +416,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Are you based in Gulberg?",
-        a: "No — our base is at Green Acres, Lahore. We travel into Gulberg for surveys, venue liaison and production, which we do frequently.",
+        a: "No — we have no branch office in Gulberg. We travel into Gulberg for surveys, venue liaison and production, which we do frequently.",
       },
       {
         q: "Can you cater inside a Gulberg hotel?",
@@ -433,16 +433,16 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["model-town", "cantt-askari", "ferozepur-road", "canal-road"],
     travelNote:
-      "Our production base is in Green Acres, and Gulberg builds are planned around the drive: modules leave the workshop finished, timed to arrive inside the venue's access window rather than ahead of it.",
+      "Gulberg builds are planned around the drive and the venue's access: modules leave the workshop finished, timed to arrive inside the venue's access window rather than ahead of it.",
   },
 
   {
     slug: "model-town",
     name: "Model Town",
     shortName: "Model Town",
-    metaTitle: "Elegant Event Planning for Model Town Lahore | Anayat Events",
+    metaTitle: "Event Planner & Catering in Model Town Lahore | Anayat Events",
     metaDescription:
-      "Anayat Events serves clients in Model Town Lahore — garden residences, community halls and family celebrations designed around mature trees and traditional formats.",
+      "Event planning, decor and catering in Model Town: garden homes, halls and family functions. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Elegant Event Planning for Model Town, Lahore",
     heroKicker: "Old gardens & deep verandahs",
     hero: "ae-11",
@@ -508,7 +508,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you have a Model Town office?",
-        a: "No. Anayat Events operates from a single base in Green Acres, Lahore, and travels to Model Town for consultations and event production.",
+        a: "No. Anayat Events has no branch office in Model Town and travels to Model Town for consultations and event production.",
       },
       {
         q: "Can you work around old trees on the lawn?",
@@ -525,16 +525,16 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["gulberg", "johar-town", "ferozepur-road", "cantt-askari"],
     travelNote:
-      "Our team travels to Model Town from the Green Acres base for every survey and build. Because the lanes here are tight, we plan vehicle sizes and arrival order well before the event week.",
+      "Our team travels to Model Town for every survey and build. Because the lanes here are tight, we plan vehicle sizes and arrival order well before the event week.",
   },
 
   {
     slug: "johar-town",
     name: "Johar Town",
     shortName: "Johar Town",
-    metaTitle: "Wedding Planning & Catering, Johar Town | Anayat Events",
+    metaTitle: "Event Planner & Catering Services in Johar Town | Anayat Events",
     metaDescription:
-      "Anayat Events serves clients in Johar Town Lahore — marriage halls, marquees and home functions with full decor overlays, in-house catering and honest venue advice.",
+      "Event planning, decor and catering in Johar Town: marriage halls, marquees and home functions. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Wedding Planning & Catering for Johar Town",
     heroKicker: "The hall district",
     hero: "ae-08",
@@ -600,7 +600,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you have a branch in Johar Town?",
-        a: "No. We work from one base at Green Acres, Lahore, and our planners and crews travel to Johar Town for surveys and event days.",
+        a: "No. We have no branch office in Johar Town; our planners and crews travel to Johar Town for surveys and event days.",
       },
       {
         q: "Can you replace a hall's in-house decor?",
@@ -617,16 +617,16 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["wapda-town", "valencia-town", "model-town", "canal-road"],
     travelNote:
-      "Johar Town is an easy run for our crews from the Green Acres base, and venue surveys there are usually arranged within a few days of an enquiry.",
+      "Our crews work in Johar Town often, and venue surveys there are usually arranged within a few days of an enquiry.",
   },
 
   {
     slug: "cantt-askari",
     name: "Cantt & Askari",
     shortName: "Cantt & Askari",
-    metaTitle: "Formal Event Management for Lahore Cantt & Askari | Anayat Events",
+    metaTitle: "Event Management in Lahore Cantt & Askari | Anayat Events",
     metaDescription:
-      "Cantt and Askari messes, garrison clubs and residential lawns — cleared crews, filed documentation and exact timings.",
+      "Event planning and catering in Cantt and Askari: messes, clubs and residential lawns. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Formal Event Management for Lahore Cantt & Askari",
     heroKicker: "Protocol & precision",
     hero: "ae-03",
@@ -692,7 +692,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Is Anayat Events located inside Cantt?",
-        a: "No. Our single base is at Green Acres, Lahore. Our crews travel into Cantt and Askari with the appropriate clearance for each event.",
+        a: "No. We have no branch office in Cantt or Askari. Our crews travel into Cantt and Askari with the appropriate clearance for each event.",
       },
       {
         q: "Can your crew obtain clearance for mess and club venues?",
@@ -709,16 +709,16 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["dha-lahore", "gulberg", "model-town", "lahore"],
     travelNote:
-      "Every crew that enters a Cantt or Askari venue travels from our Green Acres base with documentation lodged in advance. Planning meetings can be held at the farmhouse or wherever is most convenient for the host.",
+      "Every crew that enters a Cantt or Askari venue arrives with documentation lodged in advance. Planning meetings can be held at your home or wherever is most convenient for the host.",
   },
 
   {
     slug: "raiwind-road",
     name: "Raiwind Road",
     shortName: "Raiwind Road",
-    metaTitle: "Farmhouse Wedding Production on Raiwind Road | Anayat Events",
+    metaTitle: "Farmhouse Weddings & Catering on Raiwind Road | Anayat Events",
     metaDescription:
-      "Anayat Events serves clients along Raiwind Road Lahore — large farmhouse estate weddings with power, kitchens, lighting and guest logistics built from the ground up.",
+      "Farmhouse weddings on Raiwind Road with decor, power, lighting and live BBQ catering. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Farmhouse Wedding Production Along Raiwind Road",
     heroKicker: "The estate belt",
     hero: "ae-10",
@@ -784,7 +784,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you operate a venue on Raiwind Road?",
-        a: "No. Our own base is at Green Acres, Lahore. Along Raiwind Road we work at estates chosen by the client, travelling out with full production.",
+        a: "No. We have no branch office on Raiwind Road. Along Raiwind Road we work at estates chosen by the client, travelling out with full production.",
       },
       {
         q: "Do farmhouses here have enough power for a wedding?",
@@ -801,16 +801,16 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["bedian-road", "green-acres", "bahria-town-lahore", "johar-town"],
     travelNote:
-      "Estate work along Raiwind Road is run out of our Green Acres base. For multi-day builds the production team stages on site, so the crew is present from the first survey peg to the final load-out.",
+      "Estate work along Raiwind Road is a regular part of our season. For multi-day builds the production team stages on site, so the crew is present from the first survey peg to the final load-out.",
   },
 
   {
     slug: "bedian-road",
     name: "Bedian Road",
     shortName: "Bedian Road",
-    metaTitle: "Farmhouse Weddings on Bedian Road | Anayat Events",
+    metaTitle: "Farmhouse Weddings & Catering on Bedian Road | Anayat Events",
     metaDescription:
-      "Canal-side gardens and farmhouse weddings along Bedian Road, planned with weather contingency and full outdoor production.",
+      "Farmhouse and garden weddings on Bedian Road, with decor and full outdoor catering. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Garden Wedding Planning Along Bedian Road",
     heroKicker: "Canal-side gardens",
     hero: "ae-24",
@@ -876,7 +876,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you have premises on Bedian Road?",
-        a: "No — our base is at Green Acres, Lahore, which is a short run from the Bedian belt. We travel to whichever estate the client has chosen.",
+        a: "No — we have no branch office on Bedian Road. We travel to whichever estate the client has chosen.",
       },
       {
         q: "Is Bedian Road risky during monsoon season?",
@@ -893,40 +893,39 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["green-acres", "raiwind-road", "dha-lahore", "lahore"],
     travelNote:
-      "Bedian Road is one of the closest areas to our Green Acres base, which makes late design changes and same-week site visits unusually easy here.",
+      "Our crews work along Bedian Road often, which makes same-week site visits easy to arrange here.",
   },
 
   {
     slug: "green-acres",
     name: "Green Acres",
     shortName: "Green Acres",
-    metaTitle: "Event Management in Green Acres Lahore | Anayat Events & Catering",
+    metaTitle: "Event Planner & Catering in Green Acres Lahore | Anayat Events",
     metaDescription:
-      "Green Acres is home to Anayat Events. Our workshop, floral store and kitchen sit at The Palms 7 Farmhouse, serving the whole society.",
+      "Weddings, farmhouse functions, decor and live BBQ catering across Green Acres. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Event Management in Green Acres, Lahore",
     heroKicker: "Where we are actually based",
     hero: "ae-26",
     lede:
-      "Our one address. Workshop, cold store, kitchen and lawn, all inside the same gate.",
+      "Farmhouse lawns, society homes and family functions, planned and catered by one team.",
     rhythm: "mirrored",
     intro: {
-      heading: "The only place we can call home ground",
+      heading: "Events across Green Acres",
       body: [
-        "Anayat Events & Catering operates from The Palms 7 Farmhouse in Green Acres Extension. This is our single premises — the workshop where sets are fabricated, the cold store where florals are held, the kitchen where menus are trialled, and the lawn where a great many first meetings happen.",
-        "Green Acres itself is a quiet, green society on the eastern edge of the city, close enough to the Bedian and Raiwind estate belts to make it a natural production base and far enough out to have space for one.",
-        "For clients hosting inside the society, that proximity is a genuine operational advantage rather than a marketing line.",
+        "Green Acres is a quiet, green society close to the Bedian and Raiwind estate belts, and a place we have worked often: farmhouse weddings, society-lawn functions and family dinners at home.",
+        "Our planners survey the venue first — lawn, power, parking and access — and the decor, production and catering are then planned as one job by one team.",
       ],
     },
     experience: {
-      heading: "What being local here actually changes",
+      heading: "What planning here involves",
       body: [
-        "When an event is in Green Acres, our warehouse is minutes from the site. Late design changes remain possible, a forgotten crate is a ten-minute problem instead of a two-hour one, and builds can start earlier without additional transport cost.",
-        "It is also where most families meet us for the first time. Seeing a stage half-assembled in the workshop, or tasting a menu cooked by the brigade that will cook on the night, explains more about how we work than any presentation.",
+        "Farmhouse and lawn events here depend on what the site already has: generator capacity, lighting along the approach, parking for guests and a clear drop-off. Each of those is planned before design begins.",
+        "Menus are agreed with the same kitchen brigade that cooks on the night, and the tasting is arranged before the booking is final.",
       ],
       notes: [
-        { title: "Workshop on the doorstep", body: "Fabrication and floral storage sit minutes from site, so changes stay genuinely possible." },
-        { title: "Tastings in the real kitchen", body: "Menus are tasted in the same kitchen, cooked by the same brigade that will serve your event." },
-        { title: "Longer build windows", body: "Local builds can begin earlier in the day without extra transport or crew cost." },
+        { title: "Site survey first", body: "Lawn, power, parking and access are measured before design begins." },
+        { title: "One kitchen brigade", body: "The menu is tasted with the same brigade that will serve your event." },
+        { title: "Full production", body: "Stage, florals, lighting and generator back-up arrive as one plan." },
       ],
     },
     services: [
@@ -938,15 +937,14 @@ export const locations: LocationArea[] = [
       "birthday-events",
     ],
     venueTypes: [
-      { type: "The Palms 7 Farmhouse", note: "Our own base — lawns, kitchen and workshop on a single site, available subject to date." },
-      { type: "Neighbouring estates", note: "Minutes from our cold store and fabrication workshop." },
+      { type: "Farmhouse estates", note: "Full wedding weeks with lawn, power and parking planned in." },
       { type: "Society community lawns", note: "Mid-size family functions close to home." },
       { type: "Private residences", note: "Compact home builds with immediate crew access." },
     ],
     inspiration: {
       heading: "How we design for ourselves",
       body:
-        "Work on home ground tends to be the most experimental we do — new floral techniques, prototype stage structures, lighting rigs we want to test at full scale. If something on this site looks unusual, it is probably the first outing of an idea that will travel across the city next season.",
+        "Farmhouse lawns give room for larger ideas — open-air stages, tree lighting and long garden tables — and Green Acres estates suit them well.",
       palette: [
         { name: "Farmhouse white", hex: "#F3EDE1" },
         { name: "Signature gold", hex: "#C6A15B" },
@@ -956,10 +954,9 @@ export const locations: LocationArea[] = [
       gallery: ["ae-26", "ae-25", "ae-04", "ae-22", "ae-11", "ae-18"],
     },
     why: {
-      heading: "Why the base matters to every other area",
+      heading: "One team, one standard",
       body: [
-        "Everything we produce anywhere in Lahore is made here first. The stage that goes up in a Gulberg ballroom is assembled in this workshop; the florals installed in a DHA lawn spend the previous night in this cold store; the food served on a Raiwind estate is planned in this kitchen.",
-        "That is the reason we keep one base rather than several. A single production house means a single standard, and it is far easier to protect one of those than five.",
+        "The planners, crews and kitchen brigade that work in Green Acres are the same ones that work in DHA, Gulberg and Bahria Town. A single team means a single standard, wherever the event is.",
       ],
     },
     categories: ["outdoor-farmhouse", "dining-catering", "floral-installations"],
@@ -967,34 +964,30 @@ export const locations: LocationArea[] = [
     articles: ["outdoor-catering-in-lahore-heat", "planning-a-lahore-wedding-week"],
     faqs: [
       {
-        q: "Is this your actual office?",
-        a: "Yes. The Palms 7 Farmhouse in Green Acres Extension is our one and only premises — every other area we serve is reached by travelling from here.",
+        q: "Do you plan events in Green Acres?",
+        a: "Yes. We plan weddings, farmhouse functions and catering across Green Acres, and our team travels to the venue for the survey and the event day.",
       },
       {
-        q: "Can we visit before booking?",
-        a: "Please do. Most families come to the farmhouse to see a live build or a stage in the workshop; we are open daily from 12:00 PM to 10:00 PM.",
+        q: "Do you have an office in Green Acres?",
+        a: "No. We have no branch offices; our planners and crews travel to every area of Lahore we serve.",
       },
       {
-        q: "Do you host events at the farmhouse itself?",
-        a: "We do, subject to availability, and it is often the simplest arrangement for a full wedding week.",
-      },
-      {
-        q: "Where exactly is it?",
-        a: "The Palms 7 Farmhouse, Green Acres Extension, Lahore 54000.",
+        q: "Can you work at our farmhouse?",
+        a: "Yes. Farmhouse events are a large part of our work: we plan the power, lighting, parking and kitchen set-up around the estate you have chosen.",
       },
     ],
     nearby: ["bedian-road", "raiwind-road", "dha-lahore", "lahore"],
     travelNote:
-      "This is the address every crew, every truck and every floral delivery leaves from. Meetings, tastings and workshop visits all happen here by appointment during opening hours.",
+      "Our team travels to Green Acres for site surveys and event days; meetings can be held at your home or venue by appointment.",
   },
 
   {
     slug: "wapda-town",
     name: "Wapda Town",
     shortName: "Wapda Town",
-    metaTitle: "Family Event Planning & Catering for Wapda Town | Anayat Events",
+    metaTitle: "Event Planner & Catering in Wapda Town Lahore | Anayat Events",
     metaDescription:
-      "Wapda Town home lawns, community halls and multi-generation family celebrations — full decor, seating comfort and in-house catering.",
+      "Event planning, decor and catering in Wapda Town: home lawns and community halls. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Family Celebration Planning for Wapda Town",
     heroKicker: "Home lawns & community halls",
     hero: "ae-06",
@@ -1060,7 +1053,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you have an office in Wapda Town?",
-        a: "No. We are based only at Green Acres, Lahore, and our team travels to Wapda Town for consultations, surveys and event days.",
+        a: "No. We have no branch office in Wapda Town; our team travels to Wapda Town for consultations, surveys and event days.",
       },
       {
         q: "Will you take on smaller family functions?",
@@ -1077,15 +1070,15 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["johar-town", "model-town", "valencia-town", "lahore"],
     travelNote:
-      "Wapda Town is served from our Green Acres base like every other area. Home surveys are usually arranged within a few days so the lawn, power and access can be measured properly before design begins.",
+      "Wapda Town is served by the same team as every other area. Home surveys are usually arranged within a few days so the lawn, power and access can be measured properly before design begins.",
   },
   {
     slug: "valencia-town",
     name: "Valencia Town",
     shortName: "Valencia",
-    metaTitle: "Event Planner in Valencia Town, Lahore | Anayat Events",
+    metaTitle: "Event Planner & Catering in Valencia Town | Anayat Events",
     metaDescription:
-      "Valencia Town weddings and family celebrations — wide-plot home lawns, the society club and marquee receptions, planned and catered by one Lahore team.",
+      "Weddings, decor, catering and live BBQ in Valencia Town: home lawns, club and marquees. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Wedding & Event Planning for Valencia Town, Lahore",
     heroKicker: "Wide plots & society halls",
     hero: "ae-09",
@@ -1161,7 +1154,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you have an office in Valencia Town?",
-        a: "No. Our only base is The Palms 7 Farmhouse at Green Acres, and our team travels to Valencia for site surveys, consultations and event days.",
+        a: "No. We have no branch office in Valencia; our team travels to Valencia for site surveys, consultations and event days.",
       },
       {
         q: "Can our home lawn take a full marquee and stage?",
@@ -1178,7 +1171,7 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["johar-town", "wapda-town", "raiwind-road", "lahore"],
     travelNote:
-      "Valencia sits a short run from our Green Acres base along the Raiwind side of the city, so surveys and pre-event visits are easy to arrange and the production convoy has a clear approach on the day.",
+      "Valencia sits on the Raiwind side of the city, an area we work in often, so surveys and pre-event visits are easy to arrange and the production convoy has a clear approach on the day.",
   },
   {
     slug: "ferozepur-road",
@@ -1186,7 +1179,7 @@ export const locations: LocationArea[] = [
     shortName: "Ferozepur Road",
     metaTitle: "Event Planner on Ferozepur Road, Lahore | Anayat Events",
     metaDescription:
-      "Ferozepur Road marquees, banquet halls and hotel ballrooms — wedding planning, decor and catering timed around one of Lahore's busiest corridors.",
+      "Wedding planning, decor and catering at Ferozepur Road marquees, halls and hotels. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Event Planning & Catering Along Ferozepur Road",
     heroKicker: "The banquet corridor",
     hero: "ae-02",
@@ -1262,7 +1255,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you have an office on Ferozepur Road?",
-        a: "No. We work from our Green Acres base only, and our team travels out to venues along Ferozepur Road for recces, load-ins and event days.",
+        a: "No. We have no branch office on Ferozepur Road; our team travels out to venues along Ferozepur Road for recces, load-ins and event days.",
       },
       {
         q: "Our hall says decor must be done in-house. Can you still work with us?",
@@ -1279,15 +1272,15 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["model-town", "johar-town", "cantt-askari", "lahore"],
     travelNote:
-      "Ferozepur Road is reached from Green Acres well ahead of the evening peak. We schedule heavy load-in early in the venue's access window precisely because this corridor does not forgive a late convoy.",
+      "Our crews reach Ferozepur Road well ahead of the evening peak. We schedule heavy load-in early in the venue's access window precisely because this corridor does not forgive a late convoy.",
   },
   {
     slug: "canal-road",
     name: "Canal Road",
     shortName: "Canal Road",
-    metaTitle: "Event Planner on Canal Road, Lahore | Anayat Events",
+    metaTitle: "Party & Event Planner on Canal Road, Lahore | Anayat Events",
     metaDescription:
-      "Canal Road weddings — canal-side lawns, university-belt halls and garden venues along Canal Bank, planned, decorated and catered by one Lahore team.",
+      "Weddings and parties on Canal Road: canal-side lawns and halls, decorated and catered. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
     heroHeadline: "Wedding & Event Planning Along Canal Road, Lahore",
     heroKicker: "Canal-side lawns & gardens",
     hero: "ae-03",
@@ -1354,7 +1347,7 @@ export const locations: LocationArea[] = [
       heading: "Why families choose us for canal-side events",
       body: [
         "Because outdoor evenings are where a planner is genuinely tested. Anyone can dress a hall. A canal-side lawn asks you to have a real answer for rain, for dew on the seating, for insects at exactly the hour guests sit down, and for a lighting rig that has to look effortless under trees that were not planted for you.",
-        "And because our kitchen is used to cooking away from a building. Outdoor catering at this standard is a logistics problem before it is a culinary one, and it is one we solve from our own farmhouse base most weeks of the season.",
+        "And because our kitchen is used to cooking away from a building. Outdoor catering at this standard is a logistics problem before it is a culinary one, and it is one we solve on farmhouse estates most weeks of the season.",
       ],
     },
     categories: ["outdoor-farmhouse", "floral-installations", "nikah-ceremonies"],
@@ -1363,7 +1356,7 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you have an office on Canal Road?",
-        a: "No. Our single base is at Green Acres, and our team travels to Canal Road venues for site visits, lighting recces and event days.",
+        a: "No. We have no branch office on Canal Road; our team travels to Canal Road venues for site visits, lighting recces and event days.",
       },
       {
         q: "What happens if it rains?",
@@ -1380,7 +1373,7 @@ export const locations: LocationArea[] = [
     ],
     nearby: ["gulberg", "model-town", "johar-town", "cantt-askari"],
     travelNote:
-      "Canal Road venues are served from our Green Acres base. Lighting recces here are always scheduled after dark, because the canopy that makes these venues beautiful is also what makes a daytime survey misleading.",
+      "Canal Road venues are a regular part of our work. Lighting recces here are always scheduled after dark, because the canopy that makes these venues beautiful is also what makes a daytime survey misleading.",
   },
 ];
 

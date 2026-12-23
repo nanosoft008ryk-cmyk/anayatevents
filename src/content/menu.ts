@@ -165,6 +165,5 @@ export const setupIncludes = [
   "60% chair sitting with round tables",
   "Lighting",
   "Generator (with fuel for 4 hours)",
-  "Farm house (The Palms 7)",
   "Valet parking",
 ];

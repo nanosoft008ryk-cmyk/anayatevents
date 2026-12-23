@@ -42,7 +42,7 @@ const ZONE_ROWS: Record<AreaZone, Row[]> = {
       "society",
       31.4038,
       74.2414,
-      ["our farmhouse at The Palms 7", "Raiwind Road"],
+      ["farmhouse estates", "Raiwind Road"],
       "green-acres",
     ],
     ["Valencia Town", "society", 31.4065, 74.26, ["Wapda Town"], "valencia-town"],
@@ -181,7 +181,7 @@ export const ZONE_LABEL: Record<AreaZone, string> = {
   multan: "Multan Road & West Lahore",
 };
 
-/** Zones in the order a reader at our Green Acres base would meet them. */
+/** Zones in display order. */
 export const ZONE_ORDER: AreaZone[] = [
   "raiwind",
   "johar",
@@ -217,59 +217,25 @@ export function getLahoreArea(slug: string): LahoreArea | undefined {
   return bySlug.get(slug);
 }
 
-/** The neighbourhoods around our base, worked first (Phase 1 of the plan). */
+/** Priority areas, worked first (owner priorities, Dec 2026). */
 export const nearbyFirstSlugs = [
+  "dha-lahore",
+  "johar-town",
+  "bahria-town-lahore",
+  "gulberg",
+  "model-town",
+  "lake-city",
   "green-acres",
   "valencia-town",
-  "wapda-town",
-  "raiwind-road",
-  "johar-town",
-];
+].filter((slug) => bySlug.has(slug));
 export const isNearbyFirst = (a: LahoreArea) => nearbyFirstSlugs.includes(a.slug);
 
 /* ----------------------------- geography ------------------------------- */
-
-/** The Palms 7 Farmhouse, Green Acres Extension (src/content/site.ts geo). */
-const BASE = { lat: 31.4037716, lng: 74.241375 };
 
 function straightKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
   const dLat = (a.lat - b.lat) * 111;
   const dLng = (a.lng - b.lng) * 111 * Math.cos(((a.lat + b.lat) / 2) * (Math.PI / 180));
   return Math.hypot(dLat, dLng);
-}
-
-/** Rough road distance from our base (straight line × 1.3), never below 1. */
-/** Compass direction of the area as seen from our base. */
-export function directionFromBase(a: LahoreArea) {
-  const dLat = a.lat - BASE.lat;
-  const dLng = (a.lng - BASE.lng) * Math.cos((BASE.lat * Math.PI) / 180);
-  if (Math.hypot(dLat, dLng) < 0.012) return "right beside";
-  const deg = (Math.atan2(dLng, dLat) * 180) / Math.PI;
-  const names = [
-    "north",
-    "north-east",
-    "east",
-    "south-east",
-    "south",
-    "south-west",
-    "west",
-    "north-west",
-  ];
-  return names[Math.round(((deg + 360) % 360) / 45) % 8];
-}
-
-export function kmFromBase(a: LahoreArea) {
-  return Math.max(1, Math.round(straightKm(a, BASE) * 1.3));
-}
-
-/** An honest evening drive-time band for the road distance. */
-export function driveTime(a: LahoreArea) {
-  const km = kmFromBase(a);
-  if (km <= 4) return "under 15 minutes";
-  if (km <= 10) return "15 to 25 minutes";
-  if (km <= 18) return "25 to 40 minutes";
-  if (km <= 28) return "40 to 60 minutes";
-  return "about an hour or more";
 }
 
 export function nearbyAreas(area: LahoreArea, count = 6) {

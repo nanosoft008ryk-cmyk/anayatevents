@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 
 import { site } from "@/content/site";
+import { track } from "@/lib/analytics";
 import { services } from "@/content/services";
 
 const occasions = [
@@ -36,6 +37,7 @@ export function EnquiryLetter() {
       return;
     }
     setError(null);
+    track("generate_lead", { form: "contact", method: site.email ? "email" : "whatsapp", occasion });
     const body = [
       `Enquiry from ${name.trim()}`,
       `Contact: ${phone.trim()}`,

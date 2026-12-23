@@ -199,9 +199,9 @@ export const portfolioCategories: PortfolioCategory[] = [
     slug: "mehndi-celebrations",
     name: "Mehndi Celebrations",
     kicker: "Colour",
-    metaTitle: "Mehndi Decor Portfolio — Lahore | Anayat Events",
+    metaTitle: "Mehndi Stage Decoration Ideas & Designs, Lahore | Anayat Events",
     metaDescription:
-      "Mehndi decor and celebration photography from Anayat Events Lahore — jharoka sets, marigold installations, floor seating and dance-floor production.",
+      "Mehndi stage decoration in Lahore: jharoka arches, marigold backdrops, floor seating and dance floors from real events. Free written quote: WhatsApp 0321 033 3224.",
     hero: "ae-16",
     heroFrames: ["ae-16", "ae-17", "ae-21"],
     lede: "Colour at full volume, and a floor built to survive four hundred people.",
@@ -228,6 +228,9 @@ export const portfolioCategories: PortfolioCategory[] = [
       { step: "04", title: "Show call", body: "Sound and lighting cues rehearsed with your entry party." },
     ],
     faqs: [
+      { q: "What mehndi stage designs do you build?", a: "The styles on this page are our own work: jharoka arch stages, marigold and genda backdrops, colourful floor-seating stages with cushions and low tables, and lighter floral stages for smaller home mehndis. Each is built to your colours and guest count." },
+      { q: "How much does mehndi stage decoration cost in Lahore?", a: "It depends on the stage size, fresh or artificial florals, lighting and the venue. We survey the venue and send a written quote, usually within twelve working hours of your enquiry, before anything is booked." },
+      { q: "How long does a mehndi stage take to set up?", a: "Structures, jharokas and flooring are in by noon on the event day, with sound and lighting tested in the afternoon. Larger sets are started the day before." },
       { q: "Do you provide dhol and entry production?", a: "Yes — dhol, entry choreography lighting and sound cues are coordinated as one show call." },
       { q: "How large a dance floor do we need?", a: "We plan roughly one square foot per guest at peak, with a hard floor edge so seating never creeps in." },
       { q: "Can mehndi and barat share a venue day?", a: "Only with a full overnight strike crew. We will tell you honestly if the turnaround is not safe." },

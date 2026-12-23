@@ -234,7 +234,6 @@ function ComboPage() {
                   >
                     {service.name} in {n.area.name}
                   </Link>
-                  <span className="font-sans text-[11px] text-muted-foreground/70">~{n.km} km</span>
                 </li>
               ))}
             </ul>

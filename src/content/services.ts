@@ -30,7 +30,7 @@ export const services: Service[] = [
     family: "Weddings",
     eyebrow: "Full-service planning",
     title: "Wedding Planning",
-    metaTitle: "Wedding Planning in Lahore | Anayat Events & Catering",
+    metaTitle: "Wedding Planner & Organizer in Lahore | Anayat Events",
     metaDescription:
       "Full-service wedding planning in Lahore — design, production, florals and catering held by one team from first sketch to the last guest.",
     hero: "ae-24",
@@ -83,7 +83,7 @@ export const services: Service[] = [
     family: "Weddings",
     eyebrow: "Signature commissions",
     title: "Luxury Weddings",
-    metaTitle: "Luxury Wedding Planner in Lahore | Anayat Events & Catering",
+    metaTitle: "Luxury Wedding Planner & Organizer in Lahore | Anayat Events",
     metaDescription:
       "Signature luxury wedding commissions in Lahore — bespoke set fabrication, imported florals, layered lighting design and a private planning team.",
     hero: "ae-22",
@@ -409,7 +409,7 @@ export const services: Service[] = [
     family: "Celebrations",
     eyebrow: "Brand-grade production",
     title: "Corporate Events",
-    metaTitle: "Corporate Event Management in Lahore | Anayat Events",
+    metaTitle: "Corporate Event Planner & Management in Lahore | Anayat Events",
     metaDescription:
       "Corporate event management in Lahore — conferences, award nights, product launches, annual dinners. Stage, AV, catering and run-of-show under one contract.",
     hero: "ae-23",
@@ -733,7 +733,7 @@ export const services: Service[] = [
     hero: "ae-25",
     lede: "We are based on a farmhouse. We know exactly what these estates hide.",
     body: [
-      "Anayat Events works out of The Palms 7 Farmhouse in Green Acres. Farmhouse weddings are not an occasional project for us — they are the ground we stand on every day.",
+      "Farmhouse weddings are not an occasional project for us — estates along Bedian, Raiwind Road and Green Acres are where we work most weeks of the season.",
       "We know which estates have real power and which have a generator that dies at eleven. Which lawns drain and which turn to mud after an hour of rain. Where the guest cars actually fit once two hundred families arrive at the same time.",
       "That knowledge is the whole service. The florals are the easy part.",
     ],

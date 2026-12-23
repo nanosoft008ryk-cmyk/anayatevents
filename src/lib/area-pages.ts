@@ -8,7 +8,7 @@
  *
  * The copy is assembled from hand-written variants, chosen by a stable hash
  * of the URL, and filled with facts that genuinely differ per area: the road
- * distance and drive time from our base, the kind of neighbourhood and where
+ * the kind of neighbourhood and where
  * its events are held, its landmarks and its nearest neighbours. Service
  * substance (lede, inclusions) comes from src/content/services.ts, so nothing
  * here promises more than the service pages do.
@@ -18,11 +18,8 @@ import { getLocation } from "@/content/locations";
 import {
   KIND_LABEL,
   ZONE_LABEL,
-  directionFromBase,
-  driveTime,
   getLahoreArea,
   isNearbyFirst,
-  kmFromBase,
   lahoreAreas,
   nearbyAreas,
   type LahoreArea,
@@ -156,12 +153,8 @@ const fitTitle = (t: string) => (`${t} | ${site.short}`.length <= 65 ? `${t} | $
 
 /** Where the area sits relative to us, and who its neighbours are. */
 function neighbourhoodLine(a: LahoreArea, s?: Service) {
-  const dir = directionFromBase(a);
-  const near = nearbyAreas(a, 3).map((n) => `${n.name} (~${kmFromBase(n)} km from us)`);
-  const where =
-    dir === "right beside"
-      ? `${a.name} sits right beside our Green Acres base`
-      : `${a.name} lies ${dir} of our Green Acres base`;
+  const near = nearbyAreas(a, 3).map((n) => n.name);
+  const where = `${a.name} sits ${zoneIn(a)}`;
   const tail = s
     ? `Guests for ${aEvent(s)} in ${a.name} often come from those areas too, and one team covering all of them keeps the ${eventOf(s)} simple.`
     : `Families here often have relatives across those areas, and one team covering all of them keeps a wedding week simple.`;
@@ -227,17 +220,14 @@ const LOGISTICS: Record<LahoreArea["kind"], string[]> = {
   ],
 };
 
+const TRAVEL = [
+  "Our planners and crews come to {area} for the site survey, the build and the {event} itself, so one team runs it from first visit to clear-down.",
+  "For {anEvent} in {area} we travel to you: the survey, the menu brief and the event day are all handled at your home or venue.",
+  "We work across the whole of Lahore, and {area} is covered by the same planners and kitchen brigade as every other part of the city.",
+];
+
 function distanceLine(a: LahoreArea, s: Service) {
-  const km = kmFromBase(a);
-  const t = driveTime(a);
-  const ev = eventOf(s);
-  if (km <= 5)
-    return `${a.name} is practically our own neighbourhood: your ${ev} there is about ${km} km from The Palms 7 Farmhouse, ${t} by road.`;
-  if (km <= 12)
-    return `${cap(aEvent(s))} in ${a.name} is a short run from our Green Acres base, roughly ${km} km and ${t} on an evening.`;
-  if (km <= 22)
-    return `${a.name} is about ${km} km from our base in Green Acres (${t} in evening traffic), so ${aEvent(s)} there sits well inside our everyday travel.`;
-  return `${a.name} is one of our longer runs, about ${km} km from Green Acres (${t}), so for ${aEvent(s)} there crews leave early and large builds start the day before.`;
+  return fill(rotate(s.slug + "t", a, TRAVEL), s, a);
 }
 
 /* ---------------------------- service × area ---------------------------- */
@@ -254,7 +244,7 @@ const LEDES: Record<Group, string[]> = {
   ],
   catering: [
     "{Service} in {area}: menus planned with you, cooked by our own kitchen and served on time.",
-    "Hot food, on time, at your {event} in {area}. {Service} from our own Green Acres kitchen.",
+    "Hot food, on time, at your {event} in {area}. {Service} from our own kitchen.",
   ],
   design: [
     "{Service} in {area}, drawn, built in our workshop and installed on the day.",
@@ -286,7 +276,7 @@ const SERVICE_PARAS: Record<Group, string[]> = {
     "{lede} For events in {area} we handle {inclusions}, planned around the venue's kitchen, power and space.",
   ],
   design: [
-    "{lede} For {area} that means {inclusions}, built in our Green Acres workshop and installed on the day.",
+    "{lede} For {area} that means {inclusions}, built in our own workshop and installed on the day.",
     "{lede} In {area} we take care of {inclusions}, so the stage, florals and light read as one design.",
   ],
   venue: [
@@ -295,8 +285,6 @@ const SERVICE_PARAS: Record<Group, string[]> = {
   ],
 };
 
-const OWN_VENUE =
-  "If you would rather not host at home or in a hall, our own base, The Palms 7 Farmhouse in Green Acres, has lawns, a kitchen and our workshop on one site and is available subject to date.";
 
 function fill(t: string, s: Service, a: LahoreArea) {
   const inc = s.inclusions
@@ -372,7 +360,6 @@ const COST: Record<Group, string> = {
 export function comboContent({ service: s, area: a }: Combo): ComboContent {
   const path = comboPath(s, a);
   const g = groupOf(s);
-  const km = kmFromBase(a);
   const where = areaDisplay(a);
 
   const paragraphs = [
@@ -386,7 +373,7 @@ export function comboContent({ service: s, area: a }: Combo): ComboContent {
   const answers: { q: string; a: string }[] = [
     {
       q: `Do you offer ${lower(s)} in ${where}?`,
-      a: `Yes. ${site.name} provides ${lower(s)} in ${a.name}, covering ${listNames(inc)}. The team travels from Green Acres Extension, about ${km} km away.`,
+      a: `Yes. ${site.name} provides ${lower(s)} in ${a.name}, covering ${listNames(inc)}. The team travels to ${a.name} for the survey and the event day.`,
     },
     {
       q: `${cap(searchTerms(s)[0])} in ${a.name}: is that you?`,
@@ -397,7 +384,7 @@ export function comboContent({ service: s, area: a }: Combo): ComboContent {
       a: `${cap(eventOf(s))}s in ${a.name} are usually held at ${VENUES[a.kind]}${
         s.slug === "indoor-catering"
           ? ", and we plan the service around the room you have"
-          : `, or ${aEvent(s)} can move to our own farmhouse in Green Acres, subject to date`
+          : ", or at a farmhouse or hall of your choosing"
       }.`,
     },
     {
@@ -418,8 +405,8 @@ export function comboContent({ service: s, area: a }: Combo): ComboContent {
     eventName: eventOf(s),
     metaTitle: fitTitle(`${s.name} in ${where}`),
     metaDescription: fitDescription([
-      `${s.name} in ${a.name}, Lahore: ${listNames(searchTerms(s).slice(0, 2))} by ${site.short}, ${km} km from our Green Acres base. Call ${site.phoneDisplay}.`,
-      `${s.name} in ${a.name}, Lahore: ${searchTerms(s)[0]} by ${site.short}, ${km} km from Green Acres. Call ${site.phoneDisplay}.`,
+      `${s.name} in ${a.name}, Lahore: ${listNames(searchTerms(s).slice(0, 2))} by ${site.short}, one team for the whole ${eventOf(s)}. Call ${site.phoneDisplay}.`,
+      `${s.name} in ${a.name}, Lahore: ${searchTerms(s)[0]} by ${site.short}. Call ${site.phoneDisplay}.`,
       `${s.name} in ${a.name}, Lahore by ${site.short}. Call ${site.phoneDisplay}.`,
     ]),
     kicker: `${KIND_LABEL[a.kind]} · ${ZONE_LABEL[a.zone]}`,
@@ -435,7 +422,6 @@ export function nearbyCombos(c: Combo, count = 6) {
   return nearbyAreas(c.area, count).map((a) => ({
     area: a,
     path: comboPath(c.service, a),
-    km: kmFromBase(a),
   }));
 }
 
@@ -469,14 +455,13 @@ export interface AreaContent {
 }
 
 const AREA_LEDES = [
-  "Weddings, celebrations and catering in {area}, planned and run from our base in Green Acres.",
+  "Weddings, celebrations and catering in {area}, planned and run by a team that comes to you.",
   "Event management and catering for families in {area}, with one team answerable for all of it.",
   "From a nikah at home to a full wedding week, events in {area} planned by one team.",
 ];
 
 export function areaContent(a: LahoreArea): AreaContent {
   const path = areaPagePath(a);
-  const km = kmFromBase(a);
   const where = areaDisplay(a);
   // Area pages talk about events in general, not one service.
   const dummy = { ...areaServices[0], slug: "_area", name: "Events" } as Service;
@@ -485,7 +470,8 @@ export function areaContent(a: LahoreArea): AreaContent {
     h1: `Event Management & Catering in ${where}`,
     metaTitle: fitTitle(`Event Planner & Catering in ${where}`),
     metaDescription: fitDescription([
-      `Event planner, wedding decor and catering in ${a.name}, Lahore by ${site.short}, ${km} km from our Green Acres base. Call ${site.phoneDisplay}.`,
+      `Event planner, wedding decor and catering in ${a.name}, Lahore by ${site.short}. Catering from Rs 2,600 per guest. Call ${site.phoneDisplay}.`,
+      `Event planner, wedding decor and catering in ${a.name}, Lahore by ${site.short}, one team for planning, decor and food. Call ${site.phoneDisplay}.`,
       `Event planner and catering in ${a.name}, Lahore by ${site.short}. Call ${site.phoneDisplay}.`,
     ]),
     kicker: `${KIND_LABEL[a.kind]} · ${ZONE_LABEL[a.zone]}`,
@@ -494,32 +480,30 @@ export function areaContent(a: LahoreArea): AreaContent {
       fill(pick(path + "a", AREA_PARAS), dummy, a),
       `${distanceLine(a, dummy)} ${fill(pick(path + "l", LOGISTICS[a.kind]), dummy, a)}`,
       neighbourhoodLine(a),
-      OWN_VENUE,
     ],
     facts: [
       { label: "Area", value: `${a.name} (${KIND_LABEL[a.kind].toLowerCase()})` },
       { label: "Part of Lahore", value: ZONE_LABEL[a.zone] },
-      { label: "Distance from our base", value: `About ${km} km, ${driveTime(a)}` },
       { label: "Where events are held", value: VENUES[a.kind] },
       {
         label: "Services here",
         value: `${areaServices.length} services, from wedding planning to live BBQ`,
       },
-      { label: "Our base", value: site.address.full },
+      { label: "Coverage", value: site.serviceArea },
       { label: "Reply time", value: site.responseTime },
     ],
     answers: [
       {
         q: `Do you plan events in ${where}?`,
-        a: `Yes. ${site.name} plans weddings, celebrations and catering in ${a.name}. We are based at The Palms 7 Farmhouse in Green Acres Extension, about ${km} km away.`,
+        a: `Yes. ${site.name} plans weddings, celebrations and catering in ${a.name}. Our planners and crews travel to ${a.name} for surveys and event days.`,
       },
       {
         q: `Are you an event planner in ${a.name}?`,
-        a: `Yes. For an event planner, wedding planner, caterers or wedding decorators in ${a.name}, ${site.name} is one team for all four, from our base at Green Acres.`,
+        a: `Yes. For an event planner, wedding planner, caterers or wedding decorators in ${a.name}, ${site.name} is one team for all four.`,
       },
       {
         q: `Do you have an office in ${a.name}?`,
-        a: `No. We work from one base at Green Acres, Lahore, and our planners and crews travel to ${a.name} for visits and event days.`,
+        a: `No. We have no branch office in ${a.name}; our planners and crews travel to ${a.name} for visits and event days.`,
       },
       {
         q: `Which services do you offer in ${a.name}?`,

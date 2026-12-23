@@ -6,7 +6,6 @@ import {
   ZONE_ORDER,
   areasInZone,
   getLahoreArea,
-  kmFromBase,
   lahoreAreas,
   nearbyFirstSlugs,
   type LahoreArea,
@@ -96,11 +95,11 @@ export function ServiceAreaDirectory({ service }: { service: Service }) {
           id={id}
           eyebrow="Across Lahore"
           title={`${service.name} in your area`}
-          body={`We plan ${service.name.toLowerCase()} in ${lahoreAreas.length} Lahore neighbourhoods. Start with the ones closest to our Green Acres base.`}
+          body={`We plan ${service.name.toLowerCase()} in ${lahoreAreas.length} Lahore neighbourhoods. Start with the areas we are asked for most.`}
         />
         <div className="mt-12">
           <p className="font-sans text-[10px] tracking-[0.36em] uppercase text-gold">
-            Closest to our base
+            Most requested
           </p>
           <ul className="mt-5 flex flex-wrap gap-3">
             {first.map((a) => (
@@ -152,7 +151,7 @@ export function AreaDirectory() {
           id="all-areas"
           eyebrow="The full directory"
           title={`All ${lahoreAreas.length} areas we serve in Lahore`}
-          body="Distances are by road from our base at The Palms 7 Farmhouse, Green Acres Extension."
+          body="Every area has its own page with the services we offer there."
         />
         <div className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {ZONE_ORDER.map((zone) => (
@@ -166,9 +165,6 @@ export function AreaDirectory() {
                     <Link to="/areas/$slug" params={{ slug: a.slug }} className={linkClass}>
                       {a.name}
                     </Link>
-                    <span className="font-sans text-[11px] text-muted-foreground/70">
-                      ~{kmFromBase(a)} km
-                    </span>
                   </li>
                 ))}
               </ul>

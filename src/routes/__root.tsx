@@ -18,6 +18,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { ConciergeBar } from "../components/ConciergeBar";
 import { site } from "../content/site";
+import { initAnalytics } from "../lib/analytics";
 
 
 function NotFoundComponent() {
@@ -206,6 +207,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => initAnalytics(), []);
 
   return (
     <QueryClientProvider client={queryClient}>

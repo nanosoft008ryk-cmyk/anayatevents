@@ -46,14 +46,14 @@ export function CoverageMap() {
             id="coverage-heading"
             className="mt-8 max-w-[20ch] font-display text-[2.4rem] leading-[1.03] font-light text-ivory lg:text-[3.8rem]"
           >
-            One base. The whole city within reach.
+            One team. The whole city.
           </h2>
         </Reveal>
         <Reveal delay={200}>
           <p className="mt-8 max-w-2xl font-sans text-[15px] leading-[2] font-light text-muted-foreground">
-            Every crew, truck and floral delivery leaves from {site.address.street},{" "}
+            Our planners, crews and kitchen brigade travel to venues across{" "}
             {site.address.locality}. The constellation below marks the areas we regularly
-            travel to — not additional premises.
+            work in — not additional premises.
           </p>
         </Reveal>
 

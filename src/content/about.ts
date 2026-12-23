@@ -140,7 +140,7 @@ export const pillars: Pillar[] = [
     title: "Made, not rented",
     body: "A stage begins as a pencil elevation in our studio and ends as timber cut in our own workshop. We would rather build a thing once, badly, and learn — than rent it and never understand it.",
     photo: "ae-13",
-    note: "Studio, Green Acres",
+    note: "Studio, Lahore",
   },
   {
     index: "02",
@@ -239,7 +239,7 @@ export const storyPage = {
       label: "Today",
       title: "One roof, forty hands",
       body: [
-        "Today the studio sits at Green Acres with a workshop behind it and a kitchen beside it. Designers, carpenters, gaffers, floral hands and chefs walk between the three all day, which is the only reason a change on Thursday can be real by Saturday.",
+        "Today the studio works with a workshop and a kitchen of its own. Designers, carpenters, gaffers, floral hands and chefs walk between the three all day, which is the only reason a change on Thursday can be real by Saturday.",
         "Sixty-two families have written publicly about the result. We read every one of them, including the parts that were only nearly perfect.",
       ],
       photo: "ae-09",
@@ -569,7 +569,7 @@ export const processPage = {
       index: "02",
       name: "Discovery",
       caption: "Listening more than presenting",
-      body: "We meet at the farmhouse or on a long call. Families, constraints, non-negotiables, the uncle who must be seated near the door, the aunt who cannot take chilli. By the end we know your evening better than we know our own portfolio.",
+      body: "We meet at your home or on a long call. Families, constraints, non-negotiables, the uncle who must be seated near the door, the aunt who cannot take chilli. By the end we know your evening better than we know our own portfolio.",
       photo: "ae-09",
     },
     {

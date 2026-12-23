@@ -16,7 +16,7 @@ import { AreaMap } from "@/components/AreaMap";
 import { AnswerBlock } from "@/components/aeo/AnswerBlock";
 import { FactTable } from "@/components/aeo/FactTable";
 import { locationAnswerItems, locationFacts } from "@/content/answers";
-import { LuxTextLink } from "@/components/ui/LuxButton";
+import { LuxAnchor, LuxTextLink } from "@/components/ui/LuxButton";
 import { entityRelationsSchema } from "@/lib/graph-schema";
 import {
   pageMeta,
@@ -239,6 +239,21 @@ function AreaPage() {
             <p className="mt-5 max-w-2xl font-display text-[1.25rem] leading-[1.7] font-light italic text-muted-foreground md:text-[1.6rem]">
               {area.lede}
             </p>
+          </Reveal>
+          <Reveal delay={640}>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <LuxAnchor
+                href={`${site.whatsappHref}?text=${encodeURIComponent(
+                  `Assalam o Alaikum, I'd like to ask about an event in ${area.name}.`,
+                )}`}
+                tone="foil"
+              >
+                WhatsApp about {area.shortName}
+              </LuxAnchor>
+              <LuxAnchor href={site.phoneHref} tone="ghost" external={false}>
+                Call {site.phoneDisplay}
+              </LuxAnchor>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -660,8 +675,8 @@ function AreaPage() {
                 Nearby service areas
               </p>
               <p className="mt-6 max-w-[52ch] font-sans text-[15px] leading-[1.9] font-light text-muted-foreground">
-                The same team travels out of Green Acres to each of these. We keep no
-                second address anywhere in the city.
+                The same team travels to each of these. We keep no branch
+                offices anywhere in the city.
               </p>
             </Reveal>
 

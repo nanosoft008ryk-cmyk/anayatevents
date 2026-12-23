@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
     const meta = pageMeta({
       title: "Event Planner & Wedding Catering in Lahore | Anayat Events",
       description:
-        "Anayat Events & Catering offers bespoke wedding planning, luxury decor, and gourmet catering in Lahore. Book your Barat, Walima, or Corporate event today!",
+        "Event planner and organizer in Lahore since 2016: weddings, mehndi, corporate events and decor, with catering from Rs 2,600 per guest. WhatsApp 0321 033 3224.",
       path: "/",
       image: photo(HERO).url,
     });
@@ -95,13 +95,13 @@ function Home() {
               Event management in Lahore · since {site.founded}
             </p>
             <h1 className="font-display text-[clamp(2.6rem,12vw,5rem)] leading-[0.94] font-light tracking-tight text-ivory lg:text-[6rem] xl:text-[7.4rem]">
-              <RevealWords text="Event management" delay={120} step={60} />
+              <RevealWords text="Event management" delay={120} step={60} />{" "}
               <span className="mt-1 block pl-4 sm:pl-10 md:pl-24">
                 <span className="italic text-gold-light">
                   <RevealWords text="& wedding" delay={340} />
                 </span>{" "}
                 <RevealWords text="planning" delay={460} />
-              </span>
+              </span>{" "}
               <span className="mt-1 block">
                 <RevealWords text="in Lahore." delay={620} step={60} />
               </span>

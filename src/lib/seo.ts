@@ -92,10 +92,10 @@ export function abs(path: string): string {
 
 const postalAddress = {
   "@type": "PostalAddress",
-  streetAddress: site.address.street,
+  ...(site.address.street ? { streetAddress: site.address.street } : {}),
   addressLocality: site.address.locality,
   addressRegion: site.address.region,
-  postalCode: site.address.postalCode,
+  ...(site.address.postalCode ? { postalCode: site.address.postalCode } : {}),
   addressCountry: site.address.country,
 };
 
@@ -136,11 +136,6 @@ export function organizationSchema() {
     image: abs(logo),
     logo: abs(logo),
     address: postalAddress,
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: site.geo.lat,
-      longitude: site.geo.lng,
-    },
     hasMap: {
       "@type": "Map",
       url: site.mapsUrl,
@@ -166,13 +161,6 @@ export function organizationSchema() {
       ...(site.areaServedList ?? []).map((name) => ({ "@type": "Place", name })),
     ],
     knowsLanguage: ["en", "ur"],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: site.rating.value,
-      reviewCount: site.rating.count,
-      bestRating: "5",
-      worstRating: "1",
-    },
   };
 }
 
@@ -480,7 +468,7 @@ export function professionalServiceSchema(input: {
     currenciesAccepted: "PKR",
     foundingDate: site.founded,
     knowsLanguage: ["en", "ur"],
-    // The single base address. No second location is ever claimed.
+    // City-level address only until the owner confirms the new one.
     address: postalAddress,
     contactPoint: site.contacts.map((c) => ({
       "@type": "ContactPoint",

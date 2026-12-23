@@ -9,9 +9,7 @@ import {
   ZONE_LABEL,
   ZONE_ORDER,
   areasInZone,
-  driveTime,
   getLahoreArea,
-  kmFromBase,
   nearbyFirstSlugs,
 } from "@/content/lahore-areas";
 import { areaServices, comboPath } from "@/lib/area-pages";
@@ -34,7 +32,7 @@ function build(origin: string) {
   lines.push(`- Name: ${site.name}`);
   lines.push(`- Category: ${site.category}`);
   lines.push(`- Founded: ${site.founded}`);
-  lines.push(`- Address: ${site.address.full} (single base; no branch offices)`);
+  lines.push(`- Service area: ${site.serviceArea}; the team travels to the client's venue (no branch offices)`);
   lines.push(`- Service area: ${site.serviceArea}`);
   lines.push(`- Hours: ${site.hours}`);
   lines.push(
@@ -50,21 +48,21 @@ function build(origin: string) {
   for (const s of serviceIndex()) lines.push(`- [${s.name}](${abs(s.path)}): ${s.summary}`);
   lines.push("");
 
-  lines.push("## Areas served (from one Lahore base, teams travel out)");
+  lines.push("## Areas served (teams travel to the venue)");
   for (const l of locationIndex()) lines.push(`- [${l.name}](${abs(l.path)}): ${l.summary}`);
   lines.push("");
-  lines.push("## Every Lahore neighbourhood we cover (road distance from our Green Acres base)");
+  lines.push("## Every Lahore neighbourhood we cover");
   for (const zone of ZONE_ORDER) {
     lines.push(`### ${ZONE_LABEL[zone]}`);
     for (const ar of areasInZone(zone))
-      lines.push(`- [${ar.name}](${abs(`/areas/${ar.slug}`)}): about ${kmFromBase(ar)} km, ${driveTime(ar)}`);
+      lines.push(`- [${ar.name}](${abs(`/areas/${ar.slug}`)})`);
   }
   lines.push("");
   lines.push("## Service pages for each area");
   lines.push(
     `Every service has a page for every area above at /<service>-<area>-lahore, e.g. ${abs("/mehndi-planning-johar-town-lahore")}. Services: ${areaServices.map((sv) => sv.slug).join(", ")}.`,
   );
-  lines.push("Closest to our base (worked first):");
+  lines.push("Priority areas:");
   for (const slug of nearbyFirstSlugs) {
     const ar = getLahoreArea(slug);
     if (!ar) continue;

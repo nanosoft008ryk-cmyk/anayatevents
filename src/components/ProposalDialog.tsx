@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Mail, MessageCircle } from "lucide-react";
 
 import { site } from "@/content/site";
+import { track } from "@/lib/analytics";
 import { services } from "@/content/services";
 import {
   Dialog,
@@ -83,6 +84,9 @@ export function ProposalDialog({ children }: { children: ReactNode }) {
       return;
     }
     setError(null);
+    // Fired only after validation passes, i.e. the quote form was submitted.
+    track("quote_request", { form: "proposal", method: channel });
+    track("generate_lead", { form: "proposal", method: channel });
     const subject = `Proposal request — ${clean(f.occasion, 120) || "Celebration"}`;
     const body = composeBody(f);
 

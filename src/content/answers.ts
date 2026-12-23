@@ -150,7 +150,7 @@ export const serviceAnswers: Record<string, ServiceAnswers> = {
     definition:
       "Farmhouse event management is the production of a celebration on an estate that has land but little infrastructure — power, kitchen, parking, arrival and landscape lighting all built for the night.",
     whoFor: "Families choosing open land on the outskirts of Lahore over a hall.",
-    how: "We work from a farmhouse ourselves — The Palms 7 in Green Acres — so estate selection, infrastructure build, parking and arrival sequencing are planned from direct experience of these venues.",
+    how: "We work on farmhouse estates most weeks of the season, so estate selection, infrastructure build, parking and arrival sequencing are planned from direct experience of these venues.",
     when: "Four to nine months depending on the scale of the build.",
     leadTime: "4–9 months",
     bestFor: "Estate and open-land weddings",
@@ -251,7 +251,7 @@ export function locationAnswerItems(slug: string): AnswerItem[] {
   return [
     {
       q: `Does Anayat Events cover ${area.shortName}?`,
-      a: `Yes. ${site.name} plans, designs and caters events in ${area.name} from a single base at ${site.address.street}, ${site.address.locality}. There is no separate office in ${area.shortName}; the same planners, production crew and kitchen brigade travel out to it.`,
+      a: `Yes. ${site.name} plans, designs and caters events in ${area.name} across ${site.address.locality}. There is no separate office in ${area.shortName}; the same planners, production crew and kitchen brigade travel out to it.`,
     },
     {
       q: `Which services are available in ${area.shortName}?`,
@@ -268,8 +268,8 @@ export function locationAnswerItems(slug: string): AnswerItem[] {
     {
       q: `Which areas near ${area.shortName} do you also serve?`,
       a: nearbyNames.length
-        ? `${list(nearbyNames)}, alongside the rest of ${site.serviceArea}. Crews reach all of them from the same Green Acres production base.`
-        : `${site.serviceArea}, all reached from the same Green Acres production base.`,
+        ? `${list(nearbyNames)}, alongside the rest of ${site.serviceArea}. The same team covers all of them.`
+        : `${site.serviceArea}, all covered by the same team.`,
     },
   ];
 }
@@ -285,7 +285,7 @@ export function locationFacts(slug: string): { label: string; value: string }[] 
   return [
     { label: "Area served", value: area.name },
     { label: "Based at", value: `${site.address.street}, ${site.address.locality}` },
-    { label: "Offices in this area", value: "None — one base, teams travel out" },
+    { label: "Offices in this area", value: "None — teams travel to your venue" },
     { label: "Core services here", value: serviceNames.join(", ") },
     { label: "Common venue types", value: area.venueTypes.map((v) => v.type).join(", ") },
     { label: "Contact", value: `${site.phoneDisplay} · ${site.hours}` },

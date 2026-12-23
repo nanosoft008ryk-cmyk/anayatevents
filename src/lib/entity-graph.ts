@@ -335,7 +335,7 @@ export function nearbyLocations(slug: string, limit = 5): NearbyArea[] {
           : `A neighbouring address on the same crew route as ${from.shortName}.`
         : shared.length > 0
           ? `Different audience, same commissions — ${shared.join(" and ")}.`
-          : `Reached by the same team travelling out of Green Acres.`;
+          : `Reached by the same team that works across Lahore.`;
 
       return {
         slug: l.slug,

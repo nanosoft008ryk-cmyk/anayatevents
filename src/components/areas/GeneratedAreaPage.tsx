@@ -8,7 +8,7 @@ import { FactTable } from "@/components/aeo/FactTable";
 import { AreaServiceGrid } from "@/components/areas/CoverageLinks";
 import { RevealOnLoad, RevealWords } from "@/components/motion/Reveal";
 import { LuxAnchor } from "@/components/ui/LuxButton";
-import { kmFromBase, nearbyAreas, type LahoreArea } from "@/content/lahore-areas";
+import { nearbyAreas, type LahoreArea } from "@/content/lahore-areas";
 import { site } from "@/content/site";
 import { areaContent, generatedAreaHero, generatedAreaTrail } from "@/lib/area-pages";
 
@@ -99,9 +99,6 @@ export function GeneratedAreaPage({ area }: { area: LahoreArea }) {
                 >
                   {n.name}
                 </Link>
-                <span className="font-sans text-[11px] text-muted-foreground/70">
-                  ~{kmFromBase(n)} km
-                </span>
               </li>
             ))}
           </ul>

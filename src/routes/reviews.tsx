@@ -43,15 +43,17 @@ const trail: Crumb[] = [
 export const Route = createFileRoute("/reviews")({
   // Sort order lives in the URL so a sorted view is shareable.
   validateSearch: (search: Record<string, unknown>) => ({
-    sort: search.sort === "rating" ? ("rating" as const) : ("newest" as const),
+    // Optional, so plain /reviews is served as-is (a default here made the
+    // router 307 every visit to /reviews?sort=newest).
+    sort: search.sort === "rating" ? ("rating" as const) : undefined,
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(googleReviewsQuery()),
 
   head: ({ loaderData }) => ({
     ...pageMeta({
-      title: "Google Reviews — Anayat Events & Catering, Lahore",
+      title: "Anayat Events Reviews: Event Planner Lahore, 5.0 on Google",
       description:
-        "Live Google reviews for Anayat Events & Catering in Lahore — what families and companies say about our weddings, walimas and corporate evenings.",
+        "Read real Google reviews of Anayat Events & Catering, event planner and organizer in Lahore: what families say about our weddings, mehndis, walimas and catering.",
       path: PATH,
       image: photo("ae-21").url,
     }),
@@ -130,7 +132,7 @@ function ReviewsPage() {
   const { data } = useSuspenseQuery(googleReviewsQuery());
   const { rating, ratingCount, mapsUri, writeReviewUri, reviews, stale } = data;
 
-  const { sort } = Route.useSearch();
+  const sort = Route.useSearch().sort ?? "newest";
   const navigate = useNavigate({ from: PATH });
 
   const [theme, setTheme] = useState("all");
@@ -167,7 +169,7 @@ function ReviewsPage() {
 
   function setSort(next: SortKey) {
     setShown(PAGE);
-    navigate({ search: { sort: next }, replace: true, resetScroll: false });
+    navigate({ search: { sort: next === "rating" ? "rating" : undefined }, replace: true, resetScroll: false });
   }
 
   return (

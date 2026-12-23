@@ -176,7 +176,7 @@ export const homeFaqs: FaqItem[] = [
   },
   {
     q: "Which areas of Lahore do you cover?",
-    a: "The whole city and the farmhouse belt around it — DHA, Bahria Town, Gulberg, Model Town, Johar Town, Wapda Town, Valencia, Cantt and Askari, Green Acres, and the Raiwind, Bedian, Ferozepur and Canal Road corridors. We work from one base at Green Acres and travel out; there are no branch offices.",
+    a: "The whole city and the farmhouse belt around it — DHA, Bahria Town, Gulberg, Model Town, Johar Town, Wapda Town, Valencia, Cantt and Askari, Green Acres, and the Raiwind, Bedian, Ferozepur and Canal Road corridors. Our team travels to every area; there are no branch offices.",
   },
   {
     q: "Do you handle decoration and catering together, or separately?",
@@ -192,7 +192,7 @@ export const homeFaqs: FaqItem[] = [
   },
   {
     q: "How do we book Anayat Events & Catering?",
-    a: "Send your date, rough guest count and which functions you are planning, by WhatsApp, phone or email. A planner — not a form queue — reads it and replies within twelve working hours, usually with a first call or a visit to the farmhouse.",
+    a: "Send your date, rough guest count and which functions you are planning, by WhatsApp, phone or email. A planner — not a form queue — reads it and replies within twelve working hours, usually with a first call or a visit to your venue.",
   },
 ];
 

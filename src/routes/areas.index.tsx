@@ -101,9 +101,8 @@ function AreasIndex() {
             <div>
               <Reveal variant="mask">
                 <p className="font-display text-[1.6rem] leading-[1.5] font-light text-ivory lg:text-[2.1rem]">
-                  Our headquarters sit at {site.address.street} in{" "}
-                  {site.address.locality} — a single base holding the workshop, the
-                  floral cold store and the kitchen.
+                  One team serves the whole of {site.address.locality}: the same
+                  planners, workshop, floral crew and kitchen for every area.
                 </p>
               </Reveal>
               <Reveal delay={180}>
