@@ -14,6 +14,71 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: "wedding-catering-price-per-head-lahore",
+    title: "Wedding Catering Price per Head in Lahore: Five Packages from Rs 2,600 to Rs 6,000",
+    metaTitle: "Wedding Catering Price per Head in Lahore | Anayat Events",
+    metaDescription:
+      "Per-head wedding catering prices in Lahore as of December 2026: five packages from Rs 2,600 to Rs 6,000 per guest, minimum 250 guests, full setup included.",
+    category: "Catering",
+    date: "2026-12-30",
+    readingTime: "5 min",
+    hero: "ae-04",
+    excerpt:
+      "Rs 2,600 to Rs 6,000 per guest, for at least 250 guests, with the same setup in every package. What changes is the food.",
+    body: [
+      {
+        paragraphs: [
+          "Wedding catering with Anayat Events costs Rs 2,600 to Rs 6,000 per guest, as of December 2026, for a minimum of 250 guests.",
+          "Every package includes the same setup. What changes from one package to the next is the food: chicken or mutton in the main course, a live bar-bq counter, and how many counters the table has.",
+        ],
+      },
+      {
+        heading: "The five packages",
+        paragraphs: [
+          "Economy, Rs 2,600 per guest: hot and sour soup or fresh juices; chicken qorma or karahi and chicken biryani; a variety of naan; green salad and mint or zeera raita; kulfa, trifle, firni and gajar halwa; mineral water and cold drinks.",
+          "Economy with Bar BQ, Rs 3,300 per guest: the Economy table plus a fish cracker starter and a live bar-bq counter with chicken kabab and chicken tikka boti.",
+          "Standard, Rs 4,200 per guest: mutton qorma replaces the chicken main, served with chicken biryani or pulao, plus fish cracker, soup or juices, naan, the salad bar and the same desserts. It is our most requested table for a barat or walima.",
+          "Standard with Bar BQ, Rs 4,800 per guest: the Standard table plus the bar-bq counter with chicken kabab and chicken tikka boti.",
+          "Executive, Rs 6,000 per guest: 19-B soup and fresh juice; chicken tempura and finger fish; mutton qorma, steam roast, mutton afghani pulao and chicken boneless handi; a Thai-Chinese corner with Thai chicken cashewnuts, chowmein and egg fried rice; reshmi kabab and malai boti from the bar-bq; naan, salad, a sweet bar or halwa, and tea with the cold drinks.",
+        ],
+      },
+      {
+        heading: "What every package includes",
+        paragraphs: [
+          "Premium crockery and cutlery, a buffet station and premium waiters come with every package.",
+          "So do the seating, 40% sofas and 60% chairs at round tables, along with lighting, a generator with fuel for four hours, and valet parking.",
+        ],
+      },
+      {
+        heading: "What moves the price per head",
+        paragraphs: [
+          "Mutton is the largest step. Moving from Economy to Standard puts mutton qorma on the table and adds Rs 1,600 per guest.",
+          "A live bar-bq counter adds Rs 700 per guest to Economy and Rs 600 to Standard.",
+          "Executive adds the Thai-Chinese corner, two fried starters, a second mutton dish and a sweet bar.",
+          "The minimum of 250 guests applies to every package.",
+        ],
+      },
+      {
+        heading: "Working out your total",
+        paragraphs: [
+          "Multiply the package by your guest count. For 300 guests on the Standard table, that is 300 × Rs 4,200 = Rs 1,260,000 for the food and the setup listed above.",
+          "Ask for every other part of the function, such as decor and flowers, to be quoted in writing next to the catering, so you can compare totals rather than headline rates.",
+        ],
+      },
+      {
+        heading: "Seeing the menus",
+        paragraphs: [
+          "The full menu cards, and a PDF to share with the family, are on our catering menu page. Prices are per guest and as of December 2026; your written quote confirms them for your date.",
+        ],
+      },
+    ],
+    related: [
+      "what-a-wedding-actually-costs",
+      "outdoor-catering-in-lahore-heat",
+      "the-service-standard-nobody-talks-about",
+    ],
+  },
+  {
     slug: "planning-a-lahore-wedding-week",
     title: "How to Plan a Lahore Wedding Week Without Losing the Month Before It",
     metaTitle: "How to Plan a Lahore Wedding Week | Anayat Events Journal",
@@ -68,7 +133,11 @@ export const articles: Article[] = [
         ],
       },
     ],
-    related: ["choosing-a-farmhouse-in-lahore", "what-a-wedding-actually-costs", "why-fresh-flowers-matter"],
+    related: [
+      "choosing-a-farmhouse-in-lahore",
+      "what-a-wedding-actually-costs",
+      "why-fresh-flowers-matter",
+    ],
   },
   {
     slug: "choosing-a-farmhouse-in-lahore",
@@ -123,7 +192,11 @@ export const articles: Article[] = [
         ],
       },
     ],
-    related: ["planning-a-lahore-wedding-week", "outdoor-catering-in-lahore-heat", "what-a-wedding-actually-costs"],
+    related: [
+      "planning-a-lahore-wedding-week",
+      "outdoor-catering-in-lahore-heat",
+      "what-a-wedding-actually-costs",
+    ],
   },
   {
     slug: "why-fresh-flowers-matter",
@@ -171,7 +244,11 @@ export const articles: Article[] = [
         ],
       },
     ],
-    related: ["designing-a-stage-that-photographs", "planning-a-lahore-wedding-week", "choosing-a-farmhouse-in-lahore"],
+    related: [
+      "designing-a-stage-that-photographs",
+      "planning-a-lahore-wedding-week",
+      "choosing-a-farmhouse-in-lahore",
+    ],
   },
   {
     slug: "designing-a-stage-that-photographs",
@@ -218,7 +295,11 @@ export const articles: Article[] = [
         ],
       },
     ],
-    related: ["why-fresh-flowers-matter", "planning-a-lahore-wedding-week", "the-service-standard-nobody-talks-about"],
+    related: [
+      "why-fresh-flowers-matter",
+      "planning-a-lahore-wedding-week",
+      "the-service-standard-nobody-talks-about",
+    ],
   },
   {
     slug: "the-service-standard-nobody-talks-about",
@@ -264,7 +345,11 @@ export const articles: Article[] = [
         ],
       },
     ],
-    related: ["outdoor-catering-in-lahore-heat", "what-a-wedding-actually-costs", "designing-a-stage-that-photographs"],
+    related: [
+      "outdoor-catering-in-lahore-heat",
+      "what-a-wedding-actually-costs",
+      "designing-a-stage-that-photographs",
+    ],
   },
   {
     slug: "outdoor-catering-in-lahore-heat",
@@ -317,7 +402,11 @@ export const articles: Article[] = [
         ],
       },
     ],
-    related: ["choosing-a-farmhouse-in-lahore", "the-service-standard-nobody-talks-about", "planning-a-lahore-wedding-week"],
+    related: [
+      "choosing-a-farmhouse-in-lahore",
+      "the-service-standard-nobody-talks-about",
+      "planning-a-lahore-wedding-week",
+    ],
   },
   {
     slug: "what-a-wedding-actually-costs",
@@ -370,7 +459,11 @@ export const articles: Article[] = [
         ],
       },
     ],
-    related: ["planning-a-lahore-wedding-week", "why-fresh-flowers-matter", "the-service-standard-nobody-talks-about"],
+    related: [
+      "wedding-catering-price-per-head-lahore",
+      "planning-a-lahore-wedding-week",
+      "why-fresh-flowers-matter",
+    ],
   },
   {
     slug: "an-intimate-nikah-at-home",
@@ -416,7 +509,11 @@ export const articles: Article[] = [
         ],
       },
     ],
-    related: ["why-fresh-flowers-matter", "the-service-standard-nobody-talks-about", "planning-a-lahore-wedding-week"],
+    related: [
+      "why-fresh-flowers-matter",
+      "the-service-standard-nobody-talks-about",
+      "planning-a-lahore-wedding-week",
+    ],
   },
 ];
 
@@ -470,8 +567,7 @@ const extras: Record<string, ArticleExtras> = {
   },
   "designing-a-stage-that-photographs": {
     deck: "The couple sees the stage once. Everyone else sees it forever, through a lens. Designing for both is a discipline, not a compromise.",
-    pullQuote:
-      "Design the stage for the frame it will live in, and the room takes care of itself.",
+    pullQuote: "Design the stage for the frame it will live in, and the room takes care of itself.",
     gallery: ["ae-05", "ae-13"],
   },
   "the-service-standard-nobody-talks-about": {
@@ -482,8 +578,7 @@ const extras: Record<string, ArticleExtras> = {
   },
   "outdoor-catering-in-lahore-heat": {
     deck: "Building a working kitchen on a lawn in June: cold chain, staging, fuel, and the quiet engineering behind a plate that arrives correct.",
-    pullQuote:
-      "In outdoor catering, the cold chain is the menu. Everything else is decoration.",
+    pullQuote: "In outdoor catering, the cold chain is the menu. Everything else is decoration.",
     gallery: ["ae-18", "ae-09"],
   },
   "what-a-wedding-actually-costs": {
@@ -641,4 +736,3 @@ export const editorsNote = {
   ],
   signature: "Mian Saif — Anayat Events & Catering",
 };
-

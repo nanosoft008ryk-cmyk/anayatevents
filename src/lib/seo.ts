@@ -1,7 +1,10 @@
 import { SITE_URL, absoluteUrl } from "@/lib/site-url";
 import { site } from "@/content/site";
-import { logo } from "@/content/images";
+import { menuTiers } from "@/content/menu";
 
+/** A real figure from the menu, not "$$$" (audit, 30 Dec 2026). */
+const PRICE_RANGE = `From Rs ${Math.min(...menuTiers.map((t) => t.price)).toLocaleString("en-US")} per guest`;
+import { logo } from "@/content/images";
 
 /* ---------------------------------------------------------------------------
  * Metadata rules for this project (enforced by the helpers below):
@@ -25,7 +28,6 @@ export interface PageMetaInput {
   noindex?: boolean;
   /** Relative CDN paths are fine — abs() promotes them to absolute URLs. */
   image?: string;
-
 }
 
 export interface HeadMetaEntry {
@@ -61,7 +63,6 @@ export function pageMeta(input: PageMetaInput): {
   if (noindex) meta.push({ name: "robots", content: "noindex, nofollow" });
 
   return { meta, links: [{ rel: "canonical", href: url }] };
-
 }
 
 export function jsonLd(data: unknown) {
@@ -89,7 +90,6 @@ export function abs(path: string): string {
   return absoluteUrl(path);
 }
 
-
 const postalAddress = {
   "@type": "PostalAddress",
   ...(site.address.street ? { streetAddress: site.address.street } : {}),
@@ -102,15 +102,7 @@ const postalAddress = {
 const openingHoursSpecification = [
   {
     "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ],
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     opens: "12:00",
     closes: "22:00",
   },
@@ -127,8 +119,8 @@ export function organizationSchema() {
     "@context": "https://schema.org",
     "@type": ["EventPlanner", "LocalBusiness"],
     "@id": abs("/#business"),
-    name: site.legalName,
-    alternateName: site.name,
+    name: site.name,
+    alternateName: site.short,
     slogan: site.tagline,
     description: site.description,
     // Google flags LocalBusiness without image/logo/geo as missing recommended
@@ -153,7 +145,7 @@ export function organizationSchema() {
     url: abs("/"),
     sameAs: [site.instagram, site.facebook, site.mapsUrl].filter(Boolean),
     openingHoursSpecification,
-    priceRange: "$$$",
+    priceRange: PRICE_RANGE,
     currenciesAccepted: "PKR",
     foundingDate: site.founded,
     areaServed: [
@@ -171,7 +163,7 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": abs("/#website"),
     name: site.name,
-    alternateName: site.legalName,
+    alternateName: site.short,
     description: site.description,
     url: abs("/"),
     inLanguage: "en",
@@ -370,7 +362,6 @@ export function itemListSchema(input: {
   };
 }
 
-
 /**
  * Review markup, emitted only when the underlying review is factual — a real
  * author, real review text and a real star rating that came back from Google.
@@ -464,7 +455,7 @@ export function professionalServiceSchema(input: {
     url: abs(input.path),
     ...(input.image ? { image: abs(input.image) } : {}),
     telephone: site.phoneE164,
-    priceRange: "$$$",
+    priceRange: PRICE_RANGE,
     currenciesAccepted: "PKR",
     foundingDate: site.founded,
     knowsLanguage: ["en", "ur"],
@@ -538,7 +529,9 @@ export function webPageSchema(input: {
     inLanguage: "en",
     isPartOf: { "@id": abs("/#website") },
     about: { "@id": abs("/#business") },
-    ...(input.image ? { primaryImageOfPage: { "@type": "ImageObject", url: abs(input.image) } } : {}),
+    ...(input.image
+      ? { primaryImageOfPage: { "@type": "ImageObject", url: abs(input.image) } }
+      : {}),
     ...(input.datePublished ? { datePublished: input.datePublished } : {}),
   };
 }

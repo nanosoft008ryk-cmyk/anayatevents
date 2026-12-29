@@ -82,14 +82,44 @@ function cacheHtmlAtEdge(request: Request, response: Response): Response {
   return out;
 }
 
+// Baseline security headers for every rendered page (static files are served
+// by the CDN and do not pass through here). No CSP yet: inline JSON-LD and GA
+// would need nonces first.
+function withSecurityHeaders(response: Response): Response {
+  if (!(response.headers.get("content-type") ?? "").includes("text/html")) return response;
+  const out = new Response(response.body, response);
+  out.headers.set("X-Content-Type-Options", "nosniff");
+  out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  out.headers.set("X-Frame-Options", "SAMEORIGIN");
+  out.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+  return out;
+}
+
+// Every page URL is lower case, so /Services/Wedding-Planning would 404.
+// Send such typos and old links to the real page in one 301. Files ("." in
+// the path) and framework routes ("/_...") keep their case.
+function lowerCaseRedirect(request: Request): Response | undefined {
+  if (request.method !== "GET" && request.method !== "HEAD") return undefined;
+  const url = new URL(request.url);
+  const { pathname } = url;
+  if (pathname === pathname.toLowerCase() || pathname.startsWith("/_") || pathname.includes("."))
+    return undefined;
+  url.pathname = pathname.toLowerCase();
+  return Response.redirect(url.toString(), 301);
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = lowerCaseRedirect(request);
+    if (redirect) return redirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return cacheHtmlAtEdge(
-        request,
-        dropModulePreloads(await normalizeCatastrophicSsrResponse(response)),
+      return withSecurityHeaders(
+        cacheHtmlAtEdge(
+          request,
+          dropModulePreloads(await normalizeCatastrophicSsrResponse(response)),
+        ),
       );
     } catch (error) {
       console.error(error);

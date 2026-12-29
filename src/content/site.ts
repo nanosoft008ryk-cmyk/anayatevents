@@ -1,6 +1,8 @@
 export const site = {
   name: "Anayat Events & Catering",
-  legalName: "Anayat Events & Catering | Event Management Lahore",
+  // The entity name must match the Google Business Profile exactly: search
+  // terms in a business name read as keyword stuffing (audit, 30 Dec 2026).
+  legalName: "Anayat Events & Catering",
   short: "Anayat Events",
   tagline: "You Think. We Do.",
   category: "Event management company",
@@ -22,8 +24,18 @@ export const site = {
   // @anayat_events_catering) and confirmed directly by the business.
   contacts: [
     // Order matches the Google Business Profile: 0321 0333224 is primary.
-    { name: "Mian Asif", display: "0321 033 3224", tel: "tel:+923210333224", whatsapp: "https://wa.me/923210333224" },
-    { name: "Mian Saif", display: "0321 416 9707", tel: "tel:+923214169707", whatsapp: "https://wa.me/923214169707" },
+    {
+      name: "Mian Asif",
+      display: "0321 033 3224",
+      tel: "tel:+923210333224",
+      whatsapp: "https://wa.me/923210333224",
+    },
+    {
+      name: "Mian Saif",
+      display: "0321 416 9707",
+      tel: "tel:+923214169707",
+      whatsapp: "https://wa.me/923214169707",
+    },
   ],
   phoneDisplay: "0321 033 3224",
   phoneHref: "tel:+923210333224",
@@ -61,7 +73,6 @@ export const site = {
   ],
   responseTime: "Within 12 working hours",
 };
-
 
 export const consultationSteps = [
   {

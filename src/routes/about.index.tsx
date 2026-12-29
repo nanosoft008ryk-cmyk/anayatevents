@@ -22,7 +22,7 @@ const trail: Crumb[] = [
 export const Route = createFileRoute("/about/")({
   head: () => ({
     ...pageMeta({
-      title: "About Anayat Events — We Don't Plan Events, We Build Memories",
+      title: "About Anayat Events & Catering | Lahore Event Planners since 2016",
       description:
         "The soul of a Lahore event house: why we exist, what we believe and how design, fabrication, florals and the kitchen live under one roof. Ten chapters of the brand.",
       path: PATH,
@@ -49,32 +49,35 @@ function AboutHub() {
     <main className="bg-background">
       {/* ── Hero: cinematic, typography as architecture ─────────────────── */}
       <RevealOnLoad>
-      <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden">
-        <CinematicBackdrop frames={frames} interval={7600} />
+        <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden">
+          <CinematicBackdrop frames={frames} interval={7600} />
 
-        <div className="mx-auto w-full max-w-[92rem] px-6 pt-40 pb-20 md:px-12 md:pb-28">
-          <Breadcrumbs trail={trail} className="mb-10" />
-          <div className="flex items-start gap-6 md:gap-10">
-            <span aria-hidden className="mt-4 hidden h-28 w-px bg-gradient-to-b from-gold to-transparent md:block" />
-            <div>
-              <p className="font-sans text-[10px] tracking-[0.46em] uppercase text-gold">
-                Est. {site.founded} · Lahore · {aboutIntro.eyebrow}
-              </p>
-              <h1 className="mt-9 max-w-[18ch] font-display text-[2.9rem] leading-[0.98] font-light text-ivory sm:text-6xl lg:text-[6.4rem]">
-                <RevealWords text={aboutIntro.heading[0]} />
-                <span className="mt-3 block italic text-foil">
-                  <RevealWords text={aboutIntro.heading[1]} delay={280} />
-                </span>
-              </h1>
-              <Reveal delay={620}>
-                <p className="mt-5 max-w-xl font-sans text-[15px] leading-[2] font-light text-muted-foreground">
-                  {aboutIntro.lede}
+          <div className="mx-auto w-full max-w-[92rem] px-6 pt-40 pb-20 md:px-12 md:pb-28">
+            <Breadcrumbs trail={trail} className="mb-10" />
+            <div className="flex items-start gap-6 md:gap-10">
+              <span
+                aria-hidden
+                className="mt-4 hidden h-28 w-px bg-gradient-to-b from-gold to-transparent md:block"
+              />
+              <div>
+                <p className="font-sans text-[10px] tracking-[0.46em] uppercase text-gold">
+                  Est. {site.founded} · Lahore · {aboutIntro.eyebrow}
                 </p>
-              </Reveal>
+                <h1 className="mt-9 max-w-[18ch] font-display text-[2.9rem] leading-[0.98] font-light text-ivory sm:text-6xl lg:text-[6.4rem]">
+                  <RevealWords text={aboutIntro.heading[0]} />
+                  <span className="mt-3 block italic text-foil">
+                    <RevealWords text={aboutIntro.heading[1]} delay={280} />
+                  </span>
+                </h1>
+                <Reveal delay={620}>
+                  <p className="mt-5 max-w-xl font-sans text-[15px] leading-[2] font-light text-muted-foreground">
+                    {aboutIntro.lede}
+                  </p>
+                </Reveal>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
       </RevealOnLoad>
 
       {/* ── Brand introduction: an editorial column, no boxes ───────────── */}
@@ -199,9 +202,7 @@ function AboutHub() {
                   </span>
                   <span className="sr-only">{c.kicker}</span>
                 </Link>
-                {i === 3 && (
-                  <div className="pointer-events-none hidden" aria-hidden />
-                )}
+                {i === 3 && <div className="pointer-events-none hidden" aria-hidden />}
               </li>
             ))}
           </ol>

@@ -32,12 +32,11 @@ function build(origin: string) {
   lines.push(`- Name: ${site.name}`);
   lines.push(`- Category: ${site.category}`);
   lines.push(`- Founded: ${site.founded}`);
-  lines.push(`- Service area: ${site.serviceArea}; the team travels to the client's venue (no branch offices)`);
-  lines.push(`- Service area: ${site.serviceArea}`);
-  lines.push(`- Hours: ${site.hours}`);
   lines.push(
-    `- Contacts: ${site.contacts.map((c) => `${c.name} ${c.display}`).join(", ")}`,
+    `- Service area: ${site.serviceArea}; the team travels to the client's venue (no branch offices)`,
   );
+  lines.push(`- Hours: ${site.hours}`);
+  lines.push(`- Contacts: ${site.contacts.map((c) => `${c.name} ${c.display}`).join(", ")}`);
   lines.push(`- Google rating: ${site.rating.value} from ${site.rating.count} reviews`);
   lines.push(`- Google Business Profile: ${site.mapsUrl}`);
   lines.push(`- Instagram: ${site.instagram}`);
@@ -54,8 +53,7 @@ function build(origin: string) {
   lines.push("## Every Lahore neighbourhood we cover");
   for (const zone of ZONE_ORDER) {
     lines.push(`### ${ZONE_LABEL[zone]}`);
-    for (const ar of areasInZone(zone))
-      lines.push(`- [${ar.name}](${abs(`/areas/${ar.slug}`)})`);
+    for (const ar of areasInZone(zone)) lines.push(`- [${ar.name}](${abs(`/areas/${ar.slug}`)})`);
   }
   lines.push("");
   lines.push("## Service pages for each area");
@@ -66,7 +64,9 @@ function build(origin: string) {
   for (const slug of nearbyFirstSlugs) {
     const ar = getLahoreArea(slug);
     if (!ar) continue;
-    lines.push(`- ${ar.name}: ${areaServices.map((sv) => `[${sv.name}](${abs(comboPath(sv, ar))})`).join(", ")}`);
+    lines.push(
+      `- ${ar.name}: ${areaServices.map((sv) => `[${sv.name}](${abs(comboPath(sv, ar))})`).join(", ")}`,
+    );
   }
   lines.push("");
 
