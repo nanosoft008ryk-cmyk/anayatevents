@@ -52,35 +52,35 @@ function ContactPage() {
     <main className="bg-background">
       {/* ── Invitation ───────────────────────────────────────────────────── */}
       <RevealOnLoad>
-      <section className="relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden">
-        <CinematicBackdrop frames={photosByIds(["ae-24", "ae-03", "ae-16"])} interval={8000} />
-        <div className="mx-auto w-full max-w-[92rem] px-6 pt-40 pb-20 md:px-12 lg:pb-28">
-          <Breadcrumbs trail={trail} className="mb-10" />
-          <div className="flex items-start gap-6">
-            <span aria-hidden className="mt-3 hidden h-20 w-px rule-foil md:block" />
-            <div>
-              <Reveal>
-                <p className="font-sans text-[10px] tracking-[0.46em] uppercase text-gold">
-                  An invitation
-                </p>
-              </Reveal>
-              <h1 className="mt-8 max-w-[16ch] font-display text-[3rem] leading-[0.96] font-light text-ivory md:text-[5.6rem]">
-                <RevealWords text="Let&rsquo;s create" />
-                <span className="block italic text-foil">
-                  <RevealWords text="something unforgettable." delay={200} />
-                </span>
-              </h1>
-              <Reveal delay={480}>
-                <p className="mt-5 max-w-xl font-sans text-[15px] leading-[2] font-light text-ivory/70">
-                  There is no queue and no ticket number. One planner reads every enquiry and
-                  answers it themselves — {site.responseTime.toLowerCase()} in writing, and
-                  immediately by phone during studio hours.
-                </p>
-              </Reveal>
+        <section className="relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden">
+          <CinematicBackdrop frames={photosByIds(["ae-24", "ae-03", "ae-16"])} interval={8000} />
+          <div className="mx-auto w-full max-w-[92rem] px-6 pt-40 pb-20 md:px-12 lg:pb-28">
+            <Breadcrumbs trail={trail} className="mb-10" />
+            <div className="flex items-start gap-6">
+              <span aria-hidden className="mt-3 hidden h-20 w-px rule-foil md:block" />
+              <div>
+                <Reveal>
+                  <p className="font-sans text-[10px] tracking-[0.46em] uppercase text-gold">
+                    An invitation
+                  </p>
+                </Reveal>
+                <h1 className="mt-8 max-w-[16ch] font-display text-[3rem] leading-[0.96] font-light text-ivory md:text-[5.6rem]">
+                  <RevealWords text="Let&rsquo;s create" />
+                  <span className="block italic text-foil">
+                    <RevealWords text="something unforgettable." delay={200} />
+                  </span>
+                </h1>
+                <Reveal delay={480}>
+                  <p className="mt-5 max-w-xl font-sans text-[15px] leading-[2] font-light text-ivory/70">
+                    There is no queue and no ticket number. One planner reads every enquiry and
+                    answers it themselves — {site.responseTime.toLowerCase()} in writing, and
+                    immediately by phone during studio hours.
+                  </p>
+                </Reveal>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
       </RevealOnLoad>
 
       {/* ── Speak to a person ────────────────────────────────────────────── */}
@@ -139,8 +139,8 @@ function ContactPage() {
             </Reveal>
             <Reveal delay={200}>
               <p className="mt-8 max-w-md font-sans text-[15px] leading-[2] font-light text-muted-foreground">
-                A few lines are enough — the date, the occasion, roughly how many people you
-                expect. Everything else we will discover together.
+                A few lines are enough — the date, the occasion, roughly how many people you expect.
+                Everything else we will discover together.
               </p>
             </Reveal>
             <Reveal delay={300}>
@@ -170,9 +170,7 @@ function ContactPage() {
               </h2>
             </Reveal>
           </div>
-          <JourneyRail
-            stages={consultationSteps.map((s) => ({ label: s.title, body: s.body }))}
-          />
+          <JourneyRail stages={consultationSteps.map((s) => ({ label: s.title, body: s.body }))} />
         </div>
       </section>
 
@@ -207,7 +205,7 @@ function ContactPage() {
             <Reveal delay={110} variant="mask">
               <h2 className="mt-7 max-w-[15ch] font-display text-[2.1rem] leading-[1.04] font-light text-ivory md:text-[3rem]">
                 Come and sit with us
-                <span className="block italic">under the palms.</span>
+                <span className="block italic">at Pine Avenue.</span>
               </h2>
             </Reveal>
             <dl className="mt-12 grid gap-10 sm:grid-cols-2">

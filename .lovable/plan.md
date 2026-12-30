@@ -4,7 +4,7 @@ Verified from the Google Business Profile you shared:
 - Name: Anayat Events & Catering | Event Management Lahore
 - Category: Event management company
 - Rating: 5.0 from 62 Google reviews
-- Address: The Palms 7 Farmhouse, Green Acres Housing Society, Lahore 54000
+- Address: Pine Avenue Gardens, Lahore (as on Google Business Profile; The Palms 7 is no longer used)
 - Tagline (logo): "You Think. We Do."
 
 Not visible from the shared link: phone, WhatsApp, email, exact hours, review text. I'll wire these through one `settings.json` with clearly marked placeholders so you can drop the real values in one file. Send them any time and I'll fill them in.
