@@ -1,10 +1,6 @@
-import pdfAsset from "@/assets/menu/anayat-events-menu.pdf.asset.json";
-import page1 from "@/assets/menu/menu-page-1.webp.asset.json";
-import page2 from "@/assets/menu/menu-page-2.webp.asset.json";
-import page3 from "@/assets/menu/menu-page-3.webp.asset.json";
-import page4 from "@/assets/menu/menu-page-4.webp.asset.json";
-import page5 from "@/assets/menu/menu-page-5.webp.asset.json";
-import { assetUrl } from "@/lib/asset-url";
+// Menu card with the venue updated to Pine Avenue Gardens (31 Dec 2026).
+// Edited copies of the original Lovable assets, served from public/menu-card.
+const card = (n: number) => `/menu-card/menu-page-${n}-v2.webp`;
 
 /**
  * The catering menu, transcribed verbatim from the house menu card
@@ -31,7 +27,7 @@ export interface MenuTier {
   cardAlt: string;
 }
 
-export const menuPdf = assetUrl(pdfAsset.url);
+export const menuPdf = "/menu-card/anayat-events-menu-v2.pdf";
 export const menuPdfFilename = "Anayat-Events-Catering-Menu.pdf";
 
 const beverages = { heading: "Beverages", items: ["Mineral water", "Cold drinks"] };
@@ -62,7 +58,7 @@ export const menuTiers: MenuTier[] = [
       dessert,
       beverages,
     ],
-    card: assetUrl(page1.url),
+    card: card(1),
     cardAlt: "Anayat Events economy menu card at Rs 2,600 per guest",
   },
   {
@@ -82,7 +78,7 @@ export const menuTiers: MenuTier[] = [
       dessert,
       beverages,
     ],
-    card: assetUrl(page2.url),
+    card: card(2),
     cardAlt: "Anayat Events economy menu card with bar bq at Rs 3,300 per guest",
   },
   {
@@ -101,7 +97,7 @@ export const menuTiers: MenuTier[] = [
       dessert,
       beverages,
     ],
-    card: assetUrl(page3.url),
+    card: card(3),
     cardAlt: "Anayat Events standard menu card at Rs 4,200 per guest",
   },
   {
@@ -121,7 +117,7 @@ export const menuTiers: MenuTier[] = [
       dessert,
       beverages,
     ],
-    card: assetUrl(page4.url),
+    card: card(4),
     cardAlt: "Anayat Events standard menu card with bar bq at Rs 4,800 per guest",
   },
   {
@@ -151,7 +147,7 @@ export const menuTiers: MenuTier[] = [
       { heading: "Dessert", items: ["Sweet bar or halwa"] },
       { heading: "Beverages", items: ["Mineral water, cold drinks, tea"] },
     ],
-    card: assetUrl(page5.url),
+    card: card(5),
     cardAlt: "Anayat Events executive menu card at Rs 6,000 per guest",
   },
 ];

@@ -18,6 +18,7 @@ export default defineConfig({
     routeRules: {
       "/__l5e/**": { headers: { "cache-control": YEAR } },
       "/media/**": { headers: { "cache-control": YEAR } },
+      "/menu-card/**": { headers: { "cache-control": YEAR } },
       "/hero/**": { headers: { "cache-control": MONTH } },
       "/brand/**": { headers: { "cache-control": MONTH } },
       "/fonts/**": { headers: { "cache-control": MONTH } },

@@ -10,15 +10,14 @@ export const site = {
     "Anayat Events & Catering is a luxury event management and catering house in Lahore, designing weddings, celebrations and corporate occasions with an unhurried, editorial hand.",
   rating: { value: "5.0", count: 63 },
   address: {
-    // Owner, 23 Dec 2026: the previous address is no longer in use and the
-    // new one is still to be confirmed. Until then the business is listed as
-    // serving the whole of Lahore, with no street address or coordinates.
-    street: "",
+    // Owner, 31 Dec 2026: the business location is Pine Avenue Gardens, as on
+    // the Google Business Profile. Keep this identical to the GBP address.
+    street: "Pine Avenue Gardens",
     locality: "Lahore",
     region: "Punjab",
     postalCode: "",
     country: "PK",
-    full: "Lahore, Punjab, Pakistan",
+    full: "Pine Avenue Gardens, Lahore, Punjab, Pakistan",
   },
   // Contact details taken from the business's own published listings (Instagram
   // @anayat_events_catering) and confirmed directly by the business.
