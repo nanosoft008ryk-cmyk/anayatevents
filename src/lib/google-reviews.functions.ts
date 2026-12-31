@@ -31,7 +31,8 @@ const PLACE_ID = "ChIJw5brYgUBGTkRJO-Hwy3rsF4";
 /** Google's canonical write-a-review deep link for a place. */
 const WRITE_REVIEW_URI = `https://search.google.com/local/writereview?placeid=${PLACE_ID}`;
 
-const GATEWAY = "https://connector-gateway.lovable.dev/google_maps";
+// Google Places API (New), called directly with the site's own key.
+const PLACES_API = "https://places.googleapis.com/v1/places";
 
 const FIELD_MASK = [
   "id",
@@ -44,7 +45,7 @@ const FIELD_MASK = [
 /** Last-known values, used only if Google is unreachable at render time. */
 const FALLBACK: GoogleReviewsPayload = {
   rating: "5.0",
-  ratingCount: 62,
+  ratingCount: 63,
   mapsUri:
     "https://www.google.com/maps/place/Anayat+Events+%26+Catering+%7C+Event+Management+Lahore/data=!4m2!3m1!1s0x3919010562eb96c3:0x5eb0eb2dc387ef24",
   writeReviewUri: WRITE_REVIEW_URI,
@@ -75,17 +76,16 @@ interface PlacesReview {
  */
 export const getGoogleReviews = createServerFn({ method: "GET" }).handler(
   async (): Promise<GoogleReviewsPayload> => {
-    const lovableKey = process.env.LOVABLE_API_KEY;
-    const mapsKey = process.env.GOOGLE_MAPS_API_KEY;
-    if (!lovableKey || !mapsKey) return FALLBACK;
+    // A Google Cloud API key with "Places API (New)" enabled, set in Vercel.
+    const apiKey = process.env.GOOGLE_PLACES_API_KEY ?? process.env.GOOGLE_MAPS_API_KEY;
+    if (!apiKey) return FALLBACK;
 
     try {
       const res = await fetch(
-        `${GATEWAY}/places/v1/places/${PLACE_ID}?languageCode=en`,
+        `${PLACES_API}/${PLACE_ID}?languageCode=en`,
         {
           headers: {
-            Authorization: `Bearer ${lovableKey}`,
-            "X-Connection-Api-Key": mapsKey,
+            "X-Goog-Api-Key": apiKey,
             "X-Goog-FieldMask": FIELD_MASK,
           },
         },

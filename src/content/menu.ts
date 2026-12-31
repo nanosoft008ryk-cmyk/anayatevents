@@ -1,5 +1,5 @@
 // Menu card with the venue updated to Pine Avenue Gardens (31 Dec 2026).
-// Edited copies of the original Lovable assets, served from public/menu-card.
+// Edited copies of the original menu card, served from public/menu-card.
 const card = (n: number) => `/menu-card/menu-page-${n}-v2.webp`;
 
 /**

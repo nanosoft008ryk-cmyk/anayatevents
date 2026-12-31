@@ -41,10 +41,9 @@ SELF_HOST_MEDIA=1
 VITE_SELF_HOST_MEDIA=1
 ```
 
-`npm run build` then runs `scripts/mirror-media.mjs` automatically, which
-downloads all 223 renditions into `public/__l5e/assets-v1/...` before the
-build. Every image is served from your own domain. Run it manually any time
-with `npm run media:mirror` (`--force` to re-download).
+The photographs are committed in git under `public/__l5e/assets-v1/...`
+(the paths `src/content/variants.json` lists), so every image is served from
+your own domain and the build downloads nothing.
 
 **B. CDN-backed (default, no configuration).** Images resolve against an
 absolute media origin, so they load identically on any domain. Point it
@@ -108,8 +107,8 @@ canonicals, structured data and sitemaps already point at the new domain.
 ## Vercel checklist
 
 - `VITE_SITE_URL=https://your-domain.com` — canonicals, og:url, JSON-LD and
-  sitemaps follow it. Without it they fall back to the Lovable origin.
+  sitemaps follow it.
 - `SELF_HOST_MEDIA=1` and `VITE_SELF_HOST_MEDIA=1` — bundles every photograph
   into the deployment so images load from your own domain (see section 2).
-- `LOVABLE_API_KEY` + `GOOGLE_MAPS_API_KEY` — required for the live Google
-  reviews feed. Missing values degrade gracefully to the last-known rating.
+- `GOOGLE_PLACES_API_KEY` — a Google Cloud key with "Places API (New)"
+  enabled, for the live Google reviews feed. Missing values degrade gracefully to the last-known rating.
