@@ -6,6 +6,8 @@ import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { AnswerBlock } from "@/components/aeo/AnswerBlock";
 import { Reveal, RevealOnLoad, RevealWords } from "@/components/motion/Reveal";
 import { LuxAnchor } from "@/components/ui/LuxButton";
+import { SmartImg } from "@/components/ui/SmartImg";
+import { proofFor, type AreaProof } from "@/content/area-proof";
 import { photo } from "@/content/images";
 import { redirectTarget } from "@/content/redirects";
 import { site } from "@/content/site";
@@ -114,6 +116,7 @@ function ComboPage() {
     `Assalam o Alaikum, I'd like to ask about ${service.name} in ${area.name}.`,
   )}`;
   const catering = service.slug.includes("catering");
+  const proof = proofFor(slug);
 
   return (
     <main className="bg-background">
@@ -161,6 +164,8 @@ function ComboPage() {
           </div>
         </div>
       </section>
+
+      {proof.length ? <ProofSection areaName={area.name} items={proof} /> : null}
 
       <section
         aria-labelledby="included"
@@ -276,5 +281,62 @@ function ComboPage() {
         body={`Send the date of your ${c.eventName} in ${area.name}, the venue if you have one, and a rough guest count.`}
       />
     </main>
+  );
+}
+
+/** Real events in this area (src/content/area-proof.ts); rendered only when the owner has given some. */
+function ProofSection({ areaName, items }: { areaName: string; items: AreaProof[] }) {
+  return (
+    <section aria-labelledby="proof" className="relative border-t border-border py-24 lg:py-32">
+      <div className="mx-auto max-w-[92rem] px-6 md:px-12">
+        <h2 id="proof" className="font-display text-[2rem] leading-[1.1] font-light text-ivory sm:text-5xl">
+          Recently in {areaName}
+        </h2>
+        <div className="mt-12 space-y-20">
+          {items.map((e) => (
+            <article key={`${e.when}-${e.venue}`} className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+              <div>
+                <p className="font-sans text-[10px] tracking-[0.34em] uppercase text-gold">
+                  {e.when} · {e.venue}
+                  {e.guests ? ` · ${e.guests} guests` : ""}
+                </p>
+                <p className="mt-5 font-sans text-[15px] leading-[1.9] font-light text-muted-foreground">{e.summary}</p>
+                {e.review ? (
+                  <blockquote className="mt-8 border-l border-gold/40 pl-5">
+                    <p className="font-display text-xl leading-[1.5] font-light text-ivory italic">“{e.review.text}”</p>
+                    <footer className="mt-3 font-sans text-[11px] tracking-[0.24em] uppercase text-gold">
+                      {e.review.url ? (
+                        <a href={e.review.url} target="_blank" rel="noopener noreferrer" className="hover:text-gold-light">
+                          {e.review.author}
+                        </a>
+                      ) : (
+                        e.review.author
+                      )}
+                    </footer>
+                  </blockquote>
+                ) : null}
+              </div>
+              {e.photos.length ? (
+                <div className="grid grid-cols-2 gap-3">
+                  {e.photos.slice(0, 4).map((id) => {
+                    const p = photo(id);
+                    return (
+                      <SmartImg
+                        key={id}
+                        id={id}
+                        fallbackUrl={p.url}
+                        alt={`${p.alt} (${areaName}, ${e.when})`}
+                        sizes="(max-width: 1024px) 50vw, 30vw"
+                        className="aspect-[4/5] w-full object-cover"
+                      />
+                    );
+                  })}
+                </div>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

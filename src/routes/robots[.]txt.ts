@@ -63,8 +63,6 @@ Allow: /
 # ${origin}/knowledge-graph.json
 
 Sitemap: ${origin}/sitemap-index.xml
-Sitemap: ${origin}/sitemap.xml
-Sitemap: ${origin}/image-sitemap.xml
 `;
 
 export const Route = createFileRoute("/robots.txt")({

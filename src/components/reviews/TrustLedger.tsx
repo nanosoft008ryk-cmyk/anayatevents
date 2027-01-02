@@ -9,7 +9,9 @@ import { GoogleMark, Stars } from "./review-parts";
  */
 function useCountUp(target: number, duration = 1400) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const [value, setValue] = useState(0);
+  // Server HTML carries the real figure (crawlers and no-JS readers saw "0" before);
+  // the count-up only starts from 0 in the browser, just before the figure scrolls in.
+  const [value, setValue] = useState(target);
 
   useEffect(() => {
     const el = ref.current;
@@ -19,6 +21,7 @@ function useCountUp(target: number, duration = 1400) {
       return;
     }
     let raf = 0;
+    setValue(0);
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
@@ -108,7 +111,7 @@ export function TrustLedger({
                 aria-hidden="true"
                 className={`h-1.5 w-1.5 rounded-full ${stale ? "bg-border-strong" : "bg-gold pulse"}`}
               />
-              {stale ? "Last known figures" : "Live from Google"}
+              {stale ? "From our Google profile" : "Live from Google"}
             </p>
           </div>
         </Reveal>
@@ -139,6 +142,9 @@ export function TrustLedger({
             />
           </Reveal>
 
+          {/* No live feed (no Places key or the call failed): "0 reviews published here" read as
+              if the house had none, so the figure only shows when reviews are actually here. */}
+          {shownCount > 0 ? (
           <Reveal delay={220}>
             <Figure
               value={shownCount}
@@ -146,6 +152,7 @@ export function TrustLedger({
               detail="Google exposes its most relevant written reviews through the API; the rest live on the profile."
             />
           </Reveal>
+          ) : null}
         </div>
 
         <Reveal delay={300}>

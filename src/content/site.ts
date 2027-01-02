@@ -104,6 +104,6 @@ export const consultationSteps = [
 export const stats = [
   { value: "5.0", label: "Google rating", sub: "63 verified reviews" },
   { value: "500+", label: "Celebrations delivered", sub: "Since 2016" },
-  { value: "11", label: "Service areas", sub: "Across Lahore" },
+  { value: "84", label: "Lahore areas", sub: "One team travels to you" },
   { value: "40+", label: "In-house crew", sub: "Design, floral, kitchen" },
 ];

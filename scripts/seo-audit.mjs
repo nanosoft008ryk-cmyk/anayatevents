@@ -154,9 +154,11 @@ if (imageSitemap.status !== 200) {
 const robots = await get(`${ORIGIN}/robots.txt`);
 if (robots.status !== 200) fail("/robots.txt", "robots", "missing");
 else {
-  if (!robots.body.includes(`Sitemap: ${ORIGIN}/sitemap.xml`) && !robots.body.includes("sitemap.xml"))
-    fail("/robots.txt", "robots", "no Sitemap directive for sitemap.xml");
-  if (!robots.body.includes("image-sitemap.xml"))
+  // One Sitemap line for the index is enough: it lists every child sitemap, the image one included.
+  const viaIndex = robots.body.includes("sitemap-index.xml");
+  if (!viaIndex && !robots.body.includes("sitemap.xml"))
+    fail("/robots.txt", "robots", "no Sitemap directive (sitemap-index.xml or sitemap.xml)");
+  if (!viaIndex && !robots.body.includes("image-sitemap.xml"))
     warn("/robots.txt", "robots", "image sitemap is not advertised");
   if (/^\s*Disallow:\s*\/\s*$/m.test(robots.body))
     fail("/robots.txt", "robots", "site-wide Disallow: / blocks all crawling");

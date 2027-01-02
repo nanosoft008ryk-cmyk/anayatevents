@@ -323,7 +323,7 @@ function Home() {
           <Reveal className="min-w-0 lg:sticky lg:top-32 lg:self-start">
             <p className="font-sans text-[10px] tracking-[0.42em] uppercase text-gold">What we do</p>
             <h2 className="mt-6 font-display text-[clamp(2.1rem,8.5vw,4rem)] leading-[1.04] font-light text-ivory md:mt-8">
-              Seventeen disciplines,
+              Eighteen disciplines,
               <span className="block italic text-gold-light">one crew.</span>
             </h2>
             <p className="mt-6 max-w-md font-sans text-[14px] leading-[1.9] font-light text-muted-foreground">

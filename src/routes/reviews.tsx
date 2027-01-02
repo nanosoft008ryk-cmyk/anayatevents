@@ -349,7 +349,9 @@ function ReviewsPage() {
 
         {rest.length === 0 ? (
           <p className="mx-auto mt-6 max-w-[92rem] px-6 font-sans text-[15px] leading-[2] font-light text-muted-foreground md:px-12">
-            Nothing matches that search yet — clear it, or read the full set on{" "}
+            {reviews.length === 0
+              ? `All ${ratingCount} ratings, with every written review, are on`
+              : "Nothing matches that search yet — clear it, or read the full set on"}{" "}
             <a
               href={mapsUri}
               target="_blank"

@@ -204,6 +204,8 @@ export function RevealWords({
           {i < words.length - 1 ? "\u00A0" : ""}
         </Reveal>
       ))}
+      {/* A real space after the last word: headings split over two RevealWords (or a block span)
+          otherwise read as one word to crawlers ("isa real celebration"). */}{" "}
     </span>
   );
 }

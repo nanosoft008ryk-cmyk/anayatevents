@@ -93,7 +93,7 @@ export const Route = createFileRoute("/services/")({
     ...pageMeta({
       title: "Event Management & Catering Services in Lahore | Anayat Events",
       description:
-        "Seventeen event disciplines held by one house in Lahore — weddings, mehndi and walima production, corporate evenings, catering and stage design.",
+        "Eighteen event disciplines held by one house in Lahore — weddings, mehndi and walima production, corporate evenings, catering and stage design.",
       path: PATH,
       image: photo("ae-22").url,
     }),
@@ -136,7 +136,7 @@ function ServicesIndex() {
           <div className="mt-5 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <Reveal variant="rise" delay={200}>
               <p className="max-w-xl font-sans text-[15px] leading-[2] font-light text-ivory/75">
-                Seventeen disciplines, one house, one accountable line. Planning, design,
+                Eighteen disciplines, one house, one accountable line. Planning, design,
                 fabrication, florals, lighting and the kitchen never leave our own team — which is
                 why the evening feels like a single held breath rather than a collection of vendors.
               </p>

@@ -59,10 +59,10 @@ export const locations: LocationArea[] = [
     slug: "lahore",
     name: "Lahore",
     shortName: "Lahore",
-    metaTitle: "Luxury Event Management in Lahore | Anayat Events",
+    metaTitle: "Areas We Cover in Lahore | Anayat Events",
     metaDescription:
       "Weddings, corporate events and parties across all of Lahore, by one team. Catering from Rs 2,600 per guest. Call or WhatsApp 0321 033 3224.",
-    heroHeadline: "Luxury Event Management Serving Lahore",
+    heroHeadline: "Every Lahore Neighbourhood, One Team",
     heroKicker: "Our home city",
     hero: "ae-22",
     lede:
