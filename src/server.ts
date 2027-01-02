@@ -108,9 +108,22 @@ function lowerCaseRedirect(request: Request): Response | undefined {
   return Response.redirect(url.toString(), 301);
 }
 
+// Crawlers lift route templates out of the JS bundle ("/areas/$slug", "/journal/$slug")
+// and Search Console lists them as 404s. Send any such URL to its section page.
+function templateRedirect(request: Request): Response | undefined {
+  if (request.method !== "GET" && request.method !== "HEAD") return undefined;
+  const url = new URL(request.url);
+  const at = url.pathname.search(/\/(\$|%24)[a-z]/i);
+  if (at < 0) return undefined;
+  const section = url.pathname.slice(0, at).replace(/\/category$/, "") || "/";
+  url.pathname = section;
+  url.search = "";
+  return Response.redirect(url.toString(), 301);
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
-    const redirect = lowerCaseRedirect(request);
+    const redirect = templateRedirect(request) ?? lowerCaseRedirect(request);
     if (redirect) return redirect;
     try {
       const handler = await getServerEntry();

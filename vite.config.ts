@@ -46,6 +46,9 @@ export default defineConfig(({ command }) => {
       ...(command === "build"
         ? [
             nitro({
+              // Visitors are in Pakistan; the function ran in iad1 (US East), so every CDN miss
+              // crossed the world twice (field TTFB ~1 s, LCP 2.9 s, Jan 2027). bom1 = Mumbai.
+              vercel: { functions: { regions: ["bom1"] } },
               routeRules: {
                 "/__l5e/**": { headers: { "cache-control": YEAR } },
                 "/media/**": { headers: { "cache-control": YEAR } },
